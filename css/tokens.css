@@ -4,27 +4,9 @@
    Ink-dark room, warm paper text, ONE acid-lamp accent.
    ========================================================= */
 
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("../assets/fonts/bricolage.woff2") format("woff2");
-  font-weight: 700 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("../assets/fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono.woff2") format("woff2");
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts: Bricolage Grotesque, Space Grotesk and JetBrains Mono are loaded
+   asynchronously from Google Fonts (see index.html: preload + onload, so they
+   never block the first paint). The stacks below give clean fallbacks. */
 
 :root {
   /* colour */
