@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Frz (4vill) — Websites, Minecraft mods, 2D animation and tools</title>
-  <meta name="description" content="Frz (4vill) builds websites, Minecraft mods, 2D animated Shorts and tools. One-page gym or shop sites from Rs 499. Email: suraj.net4@gmail.com">
+  <title>Frz (4vill) — Business apps, automations, websites and tools</title>
+  <meta name="description" content="Frz (4vill) builds business apps, automations, websites and tools. One-page gym or shop site from Rs 499. Email: suraj.net4@gmail.com">
   <meta name="author" content="Frz">
   <meta name="theme-color" content="#0b0c0a">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Frz (4vill) — the night workshop">
-  <meta property="og:description" content="Websites, Minecraft mods, 2D animated Shorts and tools. One-page gym or shop sites from Rs 499.">
+  <meta property="og:description" content="Business apps, automations, websites and tools. One-page gym or shop sites from Rs 499.">
   <meta property="og:url" content="https://surajnet4-stack.github.io/frz-site/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -22,30 +22,79 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/services.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script>
+    /* set theme + language before first paint, so the page never flashes */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("frz-theme");
+        if (t && /^(night|light|crt|ocean|sunset)$/.test(t)) d.setAttribute("data-theme", t);
+        var l = localStorage.getItem("frz-lang");
+        if (l && /^(en|hi|es|fr|de|pt|ru|ja|ar)$/.test(l)) {
+          d.setAttribute("lang", l);
+          if (l === "ar") d.setAttribute("dir", "rtl");
+        }
+      } catch (e) {}
+      d.classList.add("is-loading");
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to my work</a>
+  <a class="skip-link" href="#work" data-i18n="skip">Skip to my work</a>
 
 <header class="site-header" id="site-header">
   <div class="site-header__inner wrap">
-    <a class="brand" href="#top" aria-label="Frz, 4vill. Back to top.">
+    <a class="brand" href="#top" data-i18n-aria="brand.aria" aria-label="Frz, 4vill. Back to top.">
       <span class="brand__mark" aria-hidden="true">F</span>
       <span class="brand__text">FRZ</span>
       <span class="brand__handle mono">4vill</span>
     </a>
 
-    <nav class="site-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#prices">Prices</a>
-      <a href="#contact">Say hi</a>
+    <nav class="site-nav" data-i18n-aria="nav.main" aria-label="Main">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#next" data-i18n="nav.next">Next</a>
+      <a href="#prices" data-i18n="nav.prices">Prices</a>
+      <a href="#contact" data-i18n="nav.contact">Say hi</a>
     </nav>
 
-    <button class="sound-toggle is-on" type="button" data-sound-toggle aria-pressed="true" aria-label="Sound is on. Turn sound off.">
-      <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="sound-toggle__label">Sound on</span>
-    </button>
+    <div class="site-tools">
+      <div class="theme-switch" role="group" data-i18n-aria="theme.group" aria-label="Theme" data-theme-switch>
+        <button type="button" class="theme-dot" data-theme-btn="night" aria-pressed="true" data-i18n-title="theme.night" data-i18n-aria="theme.night" title="Night" aria-label="Night"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="light" aria-pressed="false" data-i18n-title="theme.light" data-i18n-aria="theme.light" title="Light" aria-label="Light"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="crt" aria-pressed="false" data-i18n-title="theme.crt" data-i18n-aria="theme.crt" title="CRT" aria-label="CRT"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="ocean" aria-pressed="false" data-i18n-title="theme.ocean" data-i18n-aria="theme.ocean" title="Ocean" aria-label="Ocean"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="sunset" aria-pressed="false" data-i18n-title="theme.sunset" data-i18n-aria="theme.sunset" title="Sunset" aria-label="Sunset"><i aria-hidden="true"></i></button>
+      </div>
+
+      <label class="lang-wrap">
+        <svg class="lang-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        <select class="lang-select" data-lang-select data-i18n-aria="lang.label" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
+
+      <a class="tool-btn discord-btn" data-discord href="#" data-i18n-title="discord" data-i18n-aria="discord" title="Discord" aria-label="Discord" target="_blank" rel="noopener noreferrer" data-sfx="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="8.6" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span class="tool-btn__label" data-i18n="discord">Discord</span>
+      </a>
+
+      <button class="sound-toggle is-on" type="button" data-sound-toggle aria-pressed="true" data-i18n-aria="sound.onAria" aria-label="Sound is on. Turn sound off.">
+        <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__label" data-i18n="sound.on">Sound on</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -73,7 +122,7 @@
   <div class="hero__inner wrap">
     <div class="hero__meta">
       <span class="pill pill--acid">4vill</span>
-      <span class="hero__where mono">INDIA · NIGHT SHIFT</span>
+      <span class="hero__where mono" data-i18n="hero.where">INDIA · NIGHT SHIFT</span>
     </div>
 
     <h1 class="hero__title" id="hero-title" aria-label="Frz">
@@ -85,24 +134,24 @@
     </h1>
 
     <div class="hero__bottom">
-      <p class="hero__tagline">
-        I build <span class="hl">websites</span>, mods, tools and <span class="hl-underline">animations</span>.
+      <p class="hero__tagline" data-i18n-html="hero.tag_html">
+        I build <span class="hl">business apps</span>, websites, automations and <span class="hl-underline">tools</span>.
       </p>
       <div class="hero__actions">
         <a class="btn btn--acid" href="#work">
-          See my work
+          <span data-i18n="hero.cta1">See my work</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
         <a class="btn btn--ghost" href="#contact">
-          Work with me
+          <span data-i18n="hero.cta2">Work with me</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
   </div>
 
-  <a class="hero__scroll mono" href="#about" aria-label="Scroll down to about me">
-    SCROLL <span aria-hidden="true"></span>
+  <a class="hero__scroll mono" href="#about" data-i18n-aria="hero.scrollAria" aria-label="Scroll down to about me">
+    <span data-i18n="hero.scroll">SCROLL</span> <span class="hero__scroll-line" aria-hidden="true"></span>
   </a>
 </section>
 
@@ -110,10 +159,10 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
     <div class="marquee__group">
-      <span>Websites</span><i></i><span>Minecraft mods</span><i></i><span>2D animation</span><i></i><span>Thumbnails</span><i></i><span>Offline billing apps</span><i></i><span>Tools</span><i></i>
+      <span data-i18n="m.apps">Business apps</span><i></i><span data-i18n="m.websites">Websites</span><i></i><span data-i18n="m.automations">Automations</span><i></i><span data-i18n="m.tools">Tools</span><i></i><span data-i18n="m.offline">Offline billing</span><i></i><span data-i18n="m.onepage">One-page sites</span><i></i>
     </div>
     <div class="marquee__group">
-      <span>Websites</span><i></i><span>Minecraft mods</span><i></i><span>2D animation</span><i></i><span>Thumbnails</span><i></i><span>Offline billing apps</span><i></i><span>Tools</span><i></i>
+      <span data-i18n="m.apps">Business apps</span><i></i><span data-i18n="m.websites">Websites</span><i></i><span data-i18n="m.automations">Automations</span><i></i><span data-i18n="m.tools">Tools</span><i></i><span data-i18n="m.offline">Offline billing</span><i></i><span data-i18n="m.onepage">One-page sites</span><i></i>
     </div>
   </div>
 </div>
@@ -122,35 +171,36 @@
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__head">
-      <span class="kicker" data-reveal>01 — The kid</span>
-      <h2 class="section-title" id="about-title" data-reveal style="--d:1">One kid.<br>One laptop.<br><em>A whole workshop.</em></h2>
+      <span class="kicker" data-reveal data-i18n="about.kicker">01 — The workshop</span>
+      <h2 class="section-title" id="about-title" data-reveal style="--d:1" data-i18n-html="about.title_html">Built solo.<br>Shipped fast.<br><em>A whole workshop.</em></h2>
+      <img class="gif gif--about" src="assets/gifs/lamp.svg" alt="" aria-hidden="true" width="108" height="108" loading="lazy" decoding="async">
     </div>
 
     <div class="about__body">
-      <p class="about__lead" data-reveal style="--d:1">
-        I build websites, Minecraft mods, tools and 2D animated Shorts.
+      <p class="about__lead" data-reveal style="--d:1" data-i18n="about.lead">
+        I build business apps, automations, websites and tools for shops, gyms and small teams.
       </p>
 
       <ul class="about__lines">
-        <li data-reveal style="--d:2"><span class="about__n mono" aria-hidden="true">A</span><span>I take an idea from first sketch to a live link.</span></li>
-        <li data-reveal style="--d:3"><span class="about__n mono" aria-hidden="true">B</span><span>I ship fast, and I fix fast.</span></li>
+        <li data-reveal style="--d:2"><span class="about__n mono" aria-hidden="true">A</span><span data-i18n="about.a">I take an idea from first sketch to a live link.</span></li>
+        <li data-reveal style="--d:3"><span class="about__n mono" aria-hidden="true">B</span><span data-i18n="about.b">I build it, ship it, and fix it fast.</span></li>
       </ul>
 
       <dl class="stats" data-reveal="zoom" style="--d:2">
         <div class="stat">
-          <dt>Kid in the workshop</dt>
+          <dt data-i18n="stat.one">Solo builder</dt>
           <dd><span data-count="1" data-pad="2">01</span></dd>
         </div>
         <div class="stat">
-          <dt>Projects out in the wild</dt>
-          <dd><span data-count="5" data-pad="2">05</span></dd>
+          <dt data-i18n="stat.projects">Projects out in the wild</dt>
+          <dd><span data-count="12" data-pad="2" data-count-projects>12</span></dd>
         </div>
         <div class="stat">
-          <dt>One-page site starts at</dt>
+          <dt data-i18n="stat.price">One-page site starts at</dt>
           <dd><span data-count="499" data-prefix="Rs ">Rs 499</span></dd>
         </div>
         <div class="stat">
-          <dt>Middlemen</dt>
+          <dt data-i18n="stat.middle">Middlemen</dt>
           <dd><span data-count="0" data-pad="2">00</span></dd>
         </div>
       </dl>
@@ -165,214 +215,70 @@
   <div class="wrap">
     <header class="work__head">
       <div data-reveal>
-        <span class="kicker">02 — The work</span>
-        <h2 class="section-title" id="work-title">Built at night.<br><em>Out in the wild.</em></h2>
+        <span class="kicker" data-i18n="work.kicker">02 — The work</span>
+        <h2 class="section-title" id="work-title" data-i18n-html="work.title_html">Built at night.<br><em>Out in the wild.</em></h2>
       </div>
-      <p class="lead work__intro" data-reveal style="--d:1">Real things I made alone. Open them, poke them, use them.</p>
+      <p class="lead work__intro" data-reveal style="--d:1" data-i18n="work.intro">Real things I made alone. Pick a tab, or tap any card to open its story.</p>
     </header>
 
-    <div class="projects">
+    <!-- Filter tabs (filled by js/projects.js from the project statuses) -->
+    <div class="filters" role="group" data-filters data-i18n-aria="filter.label" aria-label="Filter projects by status" data-reveal></div>
 
-      <!-- P.01 True in 60 -->
-      <article class="project" data-tilt data-reveal style="--d:0">
-        <div class="project__art project__art--true" aria-hidden="true">
-          <div class="mock mock--true">
-            <span class="mock__tag mono">TRUE STORIES · 60 SEC</span>
-            <span class="mock-big mono">TRUE<br>IN 60</span>
-            <div class="mock-phone">
-              <div class="mock-phone__scene">
-                <i class="t60-sun"></i>
-                <i class="t60-hill t60-hill--a"></i>
-                <i class="t60-hill t60-hill--b"></i>
-                <i class="t60-figure"></i>
-                <i class="t60-spark t60-spark--a"></i>
-                <i class="t60-spark t60-spark--b"></i>
-              </div>
-              <span class="mock-phone__cc mono">CC</span>
-              <div class="mock-phone__cap">A true story in 60 seconds</div>
-              <div class="mock-phone__bar"><i></i></div>
-            </div>
-            <span class="mock-yt mono">▶ SHORTS</span>
-          </div>
-        </div>
-        <div class="project__body">
-          <div class="project__top">
-            <span class="project__num mono">P.01</span>
-            <span class="pill pill--acid">YouTube · 2D animation</span>
-          </div>
-          <h3 class="project__title">True in 60</h3>
-          <p class="project__desc">My YouTube Shorts channel. True stories, told in 60 seconds, drawn in 2D animation.</p>
-          <div class="project__actions">
-            <a class="btn btn--acid btn--sm" href="https://www.youtube.com/@vill56790" target="_blank" rel="noopener noreferrer" data-sfx="whoosh">
-              Open True in 60
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
+    <!-- Project cards (built by js/projects.js from js/data.js) -->
+    <div class="projects" data-projects></div>
 
-      <!-- P.02 BillBook -->
-      <article class="project" data-tilt data-reveal style="--d:1">
-        <div class="project__art project__art--bill" aria-hidden="true">
-          <div class="mock mock--bill">
-            <span class="mock__tag mono">BILLBOOK</span>
-            <div class="mock-receipt">
-              <div class="mock-receipt__head"><b>MY SHOP</b><span class="mono">BILL #0142</span></div>
-              <div class="mock-receipt__row"><span>Tea 250g</span><span>Rs 120</span></div>
-              <div class="mock-receipt__row"><span>Soap × 2</span><span>Rs 80</span></div>
-              <div class="mock-receipt__row"><span>Oil 1L</span><span>Rs 145</span></div>
-              <div class="mock-receipt__total"><span>TOTAL</span><span>Rs 345</span></div>
-              <div class="mock-receipt__pay">
-                <span class="mock-qr">
-                  <svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">
-                    <rect width="21" height="21" fill="#ece5d2"/>
-                    <path fill="#0b0c0a" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/>
-                    <path fill="#ece5d2" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/>
-                    <path fill="#0b0c0a" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h2v2H8zM11 2h2v3h-2zM8 4h1v2H8zM10 6h2v1h-2zM8 8h3v2H8zM12 8h1v3h-1zM15 9h2v1h-2zM18 8h2v2h-2zM1 8h2v2H1zM4 9h2v1H4zM1 11h2v2H1zM4 11h2v3H4zM8 11h2v2H8zM11 12h3v2h-3zM16 11h2v3h-2zM19 12h2v2h-2zM8 14h1v3H8zM10 15h2v2h-2zM13 15h1v3h-1zM15 16h2v2h-2zM18 15h2v3h-2zM9 18h2v2H9zM12 19h2v2h-2zM15 19h1v2h-1zM17 18h1v2h-1zM19 19h2v2h-2z"/>
-                  </svg>
-                </span>
-                <span class="mono mock-receipt__pay-txt">SCAN TO PAY<br>UPI QR</span>
-              </div>
-            </div>
-            <span class="mock-stamp mono">OFFLINE ✓</span>
-            <div class="mock-chat"><i></i><span>Bill sent on WhatsApp</span></div>
-          </div>
-        </div>
-        <div class="project__body">
-          <div class="project__top">
-            <span class="project__num mono">P.02</span>
-            <span class="pill pill--acid">Web app · works offline</span>
-          </div>
-          <h3 class="project__title">BillBook</h3>
-          <p class="project__desc">A free bill-making web app for small shops. It works offline, puts a UPI QR on every bill, and sends the bill on WhatsApp.</p>
-          <div class="project__actions">
-            <a class="btn btn--acid btn--sm" href="https://surajnet4-stack.github.io/billbook/" target="_blank" rel="noopener noreferrer" data-sfx="whoosh">
-              Open BillBook
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-            <a class="btn btn--ghost btn--sm" href="https://surajnet4-stack.github.io/billbook/guide/" target="_blank" rel="noopener noreferrer" data-sfx="whoosh">
-              Read the guide
-            </a>
-          </div>
-        </div>
-      </article>
+    <p class="filters__empty" data-filter-empty hidden data-i18n="filter.empty">Nothing here yet.</p>
+  </div>
+</section>
 
-      <!-- P.03 Gym websites -->
-      <article class="project" data-tilt data-reveal style="--d:0">
-        <div class="project__art project__art--gym" aria-hidden="true">
-          <div class="mock mock--gym">
-            <span class="mock__tag mono">GYM-SAMPLE</span>
-            <div class="mock-browser">
-              <div class="mock-browser__bar"><i></i><i></i><i></i><span class="mono">gym-sample</span></div>
-              <div class="mock-gym__nav"><b class="mono">YOUR GYM</b><span class="mock-gym__links"><i></i><i></i><i></i></span></div>
-              <div class="mock-gym__hero">
-                <span class="mock-gym__kicker mono">PLANS · CLASSES · RESULTS</span>
-                <span class="mock-gym__h">LIFT.<br>SWEAT.<br><em>REPEAT.</em></span>
-                <span class="mock-gym__btn"></span>
-              </div>
-              <div class="mock-gym__plans">
-                <div class="mock-plan"><b class="mono">BASIC</b><i></i><i></i><i></i></div>
-                <div class="mock-plan mock-plan--hot"><b class="mono">PRO</b><i></i><i></i><i></i></div>
-                <div class="mock-plan"><b class="mono">YEARLY</b><i></i><i></i><i></i></div>
-              </div>
-              <div class="mock-gym__wa"><i></i>WhatsApp us</div>
-            </div>
-          </div>
+<!-- Project detail view -->
+<dialog class="pdlg" id="project-dialog" aria-labelledby="pdlg-title">
+  <div class="pdlg__inner">
+    <button class="pdlg__close" type="button" data-dlg-close data-i18n-aria="dlg.close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="pdlg__art" data-dlg-art aria-hidden="true"></div>
+    <div class="pdlg__body">
+      <div class="pdlg__top">
+        <span class="status-badge" data-dlg-status></span>
+        <span class="pdlg__tag mono" data-dlg-tag></span>
+      </div>
+      <h3 class="pdlg__title" id="pdlg-title" data-dlg-name></h3>
+      <p class="pdlg__desc" data-dlg-desc></p>
+      <div class="pdlg__rows">
+        <div class="pdlg__row" data-dlg-learn-row>
+          <span class="pdlg__label mono" data-i18n="dlg.learned">What I learned</span>
+          <p data-dlg-learn></p>
         </div>
-        <div class="project__body">
-          <div class="project__top">
-            <span class="project__num mono">P.03</span>
-            <span class="pill pill--acid">One-page website</span>
-          </div>
-          <h3 class="project__title">Gym websites</h3>
-          <p class="project__desc">A one-page website for gyms. It shows your plans and classes, and has a WhatsApp button so members can message you in one tap.</p>
-          <div class="project__actions">
-            <a class="btn btn--acid btn--sm" href="https://surajnet4-stack.github.io/gym-sample/" target="_blank" rel="noopener noreferrer" data-sfx="whoosh">
-              Open live sample
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
+        <div class="pdlg__row" data-dlg-next-row>
+          <span class="pdlg__label mono" data-i18n="dlg.next">What is next</span>
+          <p data-dlg-next></p>
         </div>
-      </article>
-
-      <!-- P.04 AzureWaves -->
-      <article class="project" data-tilt data-reveal style="--d:1">
-        <div class="project__art project__art--azure" aria-hidden="true">
-          <div class="mock mock--azure">
-            <span class="mock__tag mono">AZUREWAVES · PLAYING</span>
-            <div class="mock-player">
-              <div class="mock-player__disc"><i></i></div>
-              <div class="mock-player__meta"><b>AzureWaves</b><span class="mono">Music app</span></div>
-              <div class="mock-player__wave" data-wave="azure"></div>
-              <div class="mock-player__bar"><i></i></div>
-              <div class="mock-player__time mono"><span>1:12</span><span>3:45</span></div>
-            </div>
-            <div class="mock-mods">
-              <span class="pill pill--acid">Azure</span>
-              <span class="pill">Azure Boost</span>
-              <span class="pill">UHD-Boost</span>
-            </div>
-          </div>
-        </div>
-        <div class="project__body">
-          <div class="project__top">
-            <span class="project__num mono">P.04</span>
-            <span class="pill pill--acid">App · Minecraft mods</span>
-          </div>
-          <h3 class="project__title">AzureWaves</h3>
-          <p class="project__desc">A music app. Azure, Azure Boost and UHD-Boost are my Minecraft mods. Boost and UHD-Boost are made for low-end PCs. UHD-Boost is made for laptops with Intel UHD 620 graphics.</p>
-          <div class="project__actions">
-            <a class="btn btn--acid btn--sm" href="mailto:suraj.net4@gmail.com?subject=AzureWaves%20and%20the%20Azure%20mods&amp;body=Hi%20Frz%2C%0D%0AI%20want%20to%20know%20more%20about%20AzureWaves%20and%20the%20Azure%20mods.%0D%0A" data-sfx="whoosh">
-              Ask about AzureWaves
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- P.05 2D animated shorts -->
-      <article class="project" data-tilt data-reveal style="--d:0">
-        <div class="project__art project__art--shorts" aria-hidden="true">
-          <div class="mock mock--shorts">
-            <span class="mock__tag mono">STORYBOARD · SHORT 01</span>
-            <div class="mock-board">
-              <div class="mock-frame mock-frame--a">
-                <i class="mf-sun"></i><i class="mf-ground"></i><i class="mf-person"></i>
-                <span class="mock-frame__n mono">01</span>
-              </div>
-              <div class="mock-frame mock-frame--b">
-                <i class="mf-cloud"></i><i class="mf-ground"></i><i class="mf-person mf-person--walk"></i>
-                <span class="mock-frame__n mono">02</span>
-              </div>
-              <div class="mock-frame mock-frame--c">
-                <i class="mf-burst"></i><i class="mf-ground"></i><i class="mf-person"></i>
-                <span class="mock-frame__n mono">03</span>
-              </div>
-            </div>
-            <div class="mock-timeline">
-              <i></i>
-              <span class="mono">SCRIPT · VOICE · CAPTIONS</span>
-              <span class="mono mock-timeline__cc">CC</span>
-            </div>
-          </div>
-        </div>
-        <div class="project__body">
-          <div class="project__top">
-            <span class="project__num mono">P.05</span>
-            <span class="pill pill--acid">Made to order</span>
-          </div>
-          <h3 class="project__title">2D animated shorts</h3>
-          <p class="project__desc">Custom 2D animated videos for YouTube. Each Short comes with a script, voice and captions, and runs 60 to 90 seconds.</p>
-          <div class="project__actions">
-            <a class="btn btn--acid btn--sm" href="mailto:suraj.net4@gmail.com?subject=2D%20animated%20Short%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%202D%20animated%20Short%20(script%2C%20voice%2C%20captions%2C%2060%20to%2090%20seconds).%0D%0A%0D%0AWhat%20it%20is%20about%3A%20" data-sfx="whoosh">
-              Order a Short
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>
-
+      </div>
+      <p class="pdlg__note" data-dlg-note hidden></p>
+      <div class="pdlg__actions" data-dlg-links></div>
     </div>
+  </div>
+</dialog>
+
+<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
+
+<!-- ============ NEXT UP (future projects) ============ -->
+<section class="section nextup" id="next" aria-labelledby="next-title">
+  <div class="wrap">
+    <header class="nextup__head">
+      <div data-reveal>
+        <span class="kicker" data-i18n="next.kicker">03 — Next up</span>
+        <h2 class="section-title" id="next-title" data-i18n-html="next.title_html">On the bench.<br><em>Next up.</em></h2>
+      </div>
+      <div class="nextup__side" data-reveal style="--d:1">
+        <p class="lead nextup__intro" data-i18n="next.intro">Fresh ideas and new builds. They land here as they start.</p>
+        <img class="gif gif--next" src="assets/gifs/pixels.svg" alt="" aria-hidden="true" width="176" height="72" loading="lazy" decoding="async">
+      </div>
+    </header>
+
+    <!-- Future projects (built by js/projects.js from FRZ_DATA.future in js/data.js) -->
+    <ol class="future" data-future></ol>
   </div>
 </section>
 
@@ -383,104 +289,106 @@
   <div class="wrap">
     <header class="deals__head">
       <div data-reveal>
-        <span class="kicker">03 — The deals</span>
-        <h2 class="section-title" id="prices-title">Plain prices.<br><em>No monthly fee.</em></h2>
+        <span class="kicker" data-i18n="deals.kicker">04 — The deals</span>
+        <h2 class="section-title" id="prices-title" data-i18n-html="deals.title_html">Plain prices.<br><em>No monthly fee.</em></h2>
       </div>
-      <p class="lead deals__intro" data-reveal style="--d:1">Pick a service and tap "Get this". Your email app opens with the subject filled in. You can change the message before you send it.</p>
+      <div class="deals__side" data-reveal style="--d:1">
+        <p class="lead deals__intro" data-i18n="deals.intro">Pick a service and tap "Get this". Your email app opens with the subject filled in. You can change the message before you send it.</p>
+        <img class="gif gif--deals" src="assets/gifs/terminal.svg" alt="" aria-hidden="true" width="164" height="84" loading="lazy" decoding="async">
+      </div>
     </header>
 
     <ol class="deals__list">
 
-      <!-- Deal 1 -->
+      <!-- Deal 1: one-page website -->
       <li class="deal deal--featured" data-tilt data-reveal style="--d:0">
         <div class="deal__main">
           <div class="deal__top">
             <span class="deal__num mono">01</span>
-            <span class="pill pill--acid">First month free</span>
+            <span class="pill pill--acid" data-i18n="deal1.pill">First month free</span>
           </div>
-          <h3 class="deal__name">One-page gym or shop website</h3>
-          <p class="deal__desc">A single page for your gym or shop. Fast on a phone, easy to read, easy to find your WhatsApp or UPI.</p>
+          <h3 class="deal__name" data-i18n="deal1.name">One-page gym or shop website</h3>
+          <p class="deal__desc" data-i18n="deal1.desc">A single page for your gym or shop. Fast on a phone, easy to read, easy to find your WhatsApp or UPI.</p>
           <ul class="deal__terms">
-            <li><span class="tick" aria-hidden="true"></span>First month free.</li>
-            <li><span class="tick" aria-hidden="true"></span>Then Rs 100 per change: text, timings, prices, photos, offers.</li>
-            <li><span class="tick" aria-hidden="true"></span>No monthly fee.</li>
-            <li><span class="tick" aria-hidden="true"></span>Own domain option: the domain fee is paid by you, yearly.</li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t1">First month free.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t2">Then Rs 100 per change: text, timings, prices, photos, offers.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t3">No monthly fee.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t4">Own domain option: the domain fee is paid by you, yearly.</span></li>
           </ul>
         </div>
         <div class="deal__side">
           <div class="deal__price">
             <span class="deal__amount">Rs 499</span>
-            <span class="deal__per">one-page site</span>
+            <span class="deal__per" data-i18n="deal1.per">one-page site</span>
           </div>
           <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=One-page%20gym%20or%20shop%20website%20-%20Rs%20499&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20one-page%20gym%20or%20shop%20website.%0D%0A%0D%0AMy%20shop%20or%20gym%3A%20%0D%0AWhat%20I%20need%20on%20it%3A%20" data-sfx="pop">
-            Get this
+            <span data-i18n="deal.cta">Get this</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </li>
 
-      <!-- Deal 2 -->
+      <!-- Deal 2: business app -->
       <li class="deal" data-tilt data-reveal style="--d:1">
         <div class="deal__main">
           <div class="deal__top">
             <span class="deal__num mono">02</span>
-            <span class="pill">Pack deal</span>
+            <span class="pill" data-i18n="deal2.pill">Business app</span>
           </div>
-          <h3 class="deal__name">Minecraft thumbnail</h3>
-          <p class="deal__desc">A custom thumbnail for your Minecraft video, made to pull clicks on YouTube.</p>
+          <h3 class="deal__name" data-i18n="deal2.name">Business app</h3>
+          <p class="deal__desc" data-i18n="deal2.desc">A simple app for your shop or work: bills, stock, customers or daily records. It works offline on a phone.</p>
         </div>
         <div class="deal__side">
           <div class="deal__price">
-            <span class="deal__amount">Rs 200</span>
-            <span class="deal__per">each</span>
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal2.per">tell me what you need</span>
           </div>
-          <span class="deal__alt">or <b>5 for Rs 800</b></span>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Minecraft%20thumbnail%20-%20Rs%20200%20each%20or%205%20for%20Rs%20800&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20Minecraft%20thumbnail.%0D%0A%0D%0AHow%20many%3A%20(1%20for%20Rs%20200%20or%205%20for%20Rs%20800)%0D%0AWhat%20the%20video%20is%20about%3A%20" data-sfx="pop">
-            Get this
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Business%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20business%20app.%0D%0A%0D%0AMy%20work%3A%20%0D%0AWhat%20the%20app%20should%20do%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </li>
 
-      <!-- Deal 3 -->
+      <!-- Deal 3: automation -->
       <li class="deal" data-tilt data-reveal style="--d:0">
         <div class="deal__main">
           <div class="deal__top">
             <span class="deal__num mono">03</span>
-            <span class="pill">YouTube</span>
+            <span class="pill" data-i18n="deal3.pill">Automation</span>
           </div>
-          <h3 class="deal__name">2D animated Short</h3>
-          <p class="deal__desc">Script, voice and captions. 60 to 90 seconds. Made for YouTube Shorts.</p>
+          <h3 class="deal__name" data-i18n="deal3.name">Automation</h3>
+          <p class="deal__desc" data-i18n="deal3.desc">I connect the steps that repeat every day: orders, alerts, reports and updates. It runs by itself.</p>
         </div>
         <div class="deal__side">
           <div class="deal__price">
-            <span class="deal__amount deal__amount--ask">Price on ask</span>
-            <span class="deal__per">tell me your idea</span>
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal3.per">tell me what you need</span>
           </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=2D%20animated%20Short%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%202D%20animated%20Short%20(script%2C%20voice%2C%20captions%2C%2060%20to%2090%20seconds).%0D%0A%0D%0AWhat%20it%20is%20about%3A%20" data-sfx="pop">
-            Get this
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Automation%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20an%20automation.%0D%0A%0D%0AThe%20steps%20I%20repeat%3A%20%0D%0AWhat%20I%20want%20to%20happen%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </li>
 
-      <!-- Deal 4 -->
+      <!-- Deal 4: custom website, tool or app -->
       <li class="deal" data-tilt data-reveal style="--d:1">
         <div class="deal__main">
           <div class="deal__top">
             <span class="deal__num mono">04</span>
-            <span class="pill">Made to order</span>
+            <span class="pill" data-i18n="deal4.pill">Custom build</span>
           </div>
-          <h3 class="deal__name">Custom website, tool or mod</h3>
-          <p class="deal__desc">Tell me what you need and what it should do. I will reply with a price and a plan.</p>
+          <h3 class="deal__name" data-i18n="deal4.name">Custom website, tool or app</h3>
+          <p class="deal__desc" data-i18n="deal4.desc">Tell me what you need and what it should do. I will reply with a price and a plan.</p>
         </div>
         <div class="deal__side">
           <div class="deal__price">
-            <span class="deal__amount deal__amount--ask">Price on ask</span>
-            <span class="deal__per">tell me what you need</span>
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal4.per">tell me what you need</span>
           </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Custom%20website%2C%20tool%20or%20mod%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20need%20something%20custom.%0D%0A%0D%0AWhat%20I%20need%3A%20" data-sfx="pop">
-            Get this
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Custom%20website%2C%20tool%20or%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20need%20something%20custom.%0D%0A%0D%0AWhat%20I%20need%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -490,19 +398,19 @@
 
     <!-- How it works -->
     <div class="how" data-reveal>
-      <span class="how__label mono">HOW IT WORKS</span>
+      <span class="how__label mono" data-i18n="how.label">HOW IT WORKS</span>
       <ol class="how__steps">
         <li class="how__step">
           <span class="how__n mono" aria-hidden="true">1</span>
-          <div><b>You email me.</b><span>Use a "Get this" button above.</span></div>
+          <div><b data-i18n="how.1b">You email me.</b><span data-i18n="how.1s">Use a "Get this" button above.</span></div>
         </li>
         <li class="how__step">
           <span class="how__n mono" aria-hidden="true">2</span>
-          <div><b>I send a first look.</b><span>You see the work before you pay.</span></div>
+          <div><b data-i18n="how.2b">I send a first look.</b><span data-i18n="how.2s">You see the work before you pay.</span></div>
         </li>
         <li class="how__step">
           <span class="how__n mono" aria-hidden="true">3</span>
-          <div><b>You pay only when you like it.</b><span>That is the whole deal.</span></div>
+          <div><b data-i18n="how.3b">You pay only when you like it.</b><span data-i18n="how.3s">That is the whole deal.</span></div>
         </li>
       </ol>
     </div>
@@ -513,12 +421,13 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact" aria-labelledby="contact-title">
+  <img class="gif gif--contact" src="assets/gifs/bars.svg" alt="" aria-hidden="true" width="176" height="64" loading="lazy" decoding="async">
   <div class="wrap contact__inner">
-    <span class="kicker" data-reveal>04 — Say hi</span>
-    <h2 class="section-title contact__title" id="contact-title" data-reveal style="--d:1">Got a shop, a gym,<br>or an idea?<br><em>Email me.</em></h2>
+    <span class="kicker" data-reveal data-i18n="contact.kicker">05 — Say hi</span>
+    <h2 class="section-title contact__title" id="contact-title" data-reveal style="--d:1" data-i18n-html="contact.title_html">Got a shop, a gym,<br>or an idea?<br><em>Message me.</em></h2>
 
     <a class="contact__mail" href="mailto:suraj.net4@gmail.com" data-reveal="zoom" style="--d:2" data-sfx="pop">
-      <span class="contact__mail-label mono">Business email</span>
+      <span class="contact__mail-label mono" data-i18n="contact.mailLabel">Business email</span>
       <span class="contact__mail-addr">suraj.net4@gmail.com</span>
       <span class="contact__mail-arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
@@ -526,18 +435,22 @@
     </a>
 
     <div class="contact__actions" data-reveal style="--d:3">
-      <a class="btn btn--acid btn--big" href="mailto:suraj.net4@gmail.com">
-        Email Frz
+      <a class="btn btn--acid btn--big" href="mailto:suraj.net4@gmail.com?subject=Hello%20Frz&amp;body=Hi%20Frz%2C%0D%0A" data-sfx="pop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+        <span data-i18n="contact.emailBtn">Message me</span>
       </a>
       <button class="btn btn--ghost btn--big copy-btn" type="button" data-copy-email="suraj.net4@gmail.com" data-sfx="chime">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-        <span data-copy-label>Copy email</span>
+        <span data-copy-label data-i18n="contact.copy">Copy email</span>
       </button>
+      <a class="btn btn--ghost btn--big discord-btn" data-discord href="#" target="_blank" rel="noopener noreferrer" data-sfx="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="8.6" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="contact.discord">Add me on Discord</span>
+      </a>
     </div>
 
-    <p class="contact__note" data-reveal style="--d:4">
-      No form. No bot. Your email comes straight to me.
+    <p class="contact__note" data-reveal style="--d:4" data-i18n="contact.note">
+      No form. No bot. Your message comes straight to me.
     </p>
     <p class="contact__status mono" role="status" aria-live="polite" data-copy-status></p>
   </div>
@@ -549,19 +462,29 @@
 <footer class="site-footer">
   <span class="site-footer__watermark" aria-hidden="true">FRZ</span>
   <div class="wrap site-footer__row">
-    <p class="site-footer__made">Made by <b>Frz</b> <span class="site-footer__handle mono">4vill</span></p>
-    <p class="site-footer__meta mono">© <span data-year>2026</span> Frz · All rights reserved</p>
-    <nav class="site-footer__links" aria-label="Footer">
-      <a href="mailto:suraj.net4@gmail.com">Email</a>
+    <p class="site-footer__made"><span data-i18n="footer.made">Made by</span> <b>Frz</b> <span class="site-footer__handle mono">4vill</span></p>
+    <p class="site-footer__meta mono">© <span data-year>2026</span> Frz · <span data-i18n="footer.rights">All rights reserved</span></p>
+    <nav class="site-footer__links" data-i18n-aria="footer.nav" aria-label="Footer">
+      <a href="mailto:suraj.net4@gmail.com" data-i18n="footer.email">Email</a>
       <a href="https://github.com/surajnet4-stack" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#top">Back to top ↑</a>
+      <a class="footer-discord" data-discord href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="#top" data-i18n="footer.top">Back to top ↑</a>
     </nav>
   </div>
 </footer>
 
+<!-- toast (Discord "coming soon", small notes) -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__text" data-toast-text></span>
+  <button class="toast__close" type="button" data-toast-close data-i18n-aria="toast.close" aria-label="Dismiss">×</button>
+</div>
+
 <script src="js/sound.js" defer></script>
-<script src="js/motion.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/i18n.js" defer></script>
 <script src="js/projects.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/app.js" defer></script>
 <script src="js/services.js" defer></script>
 </body>
 </html>
