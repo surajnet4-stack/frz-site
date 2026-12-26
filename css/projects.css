@@ -25,7 +25,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #15170f 0%, #0e100c 100%);
+  background: linear-gradient(180deg, var(--card-from) 0%, var(--card-to) 100%);
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -38,10 +38,10 @@
 }
 .project:hover,
 .project.is-tilting {
-  border-color: rgba(214, 255, 63, 0.62);
+  border-color: color-mix(in srgb, var(--acid) 62%, transparent);
   box-shadow:
     0 28px 54px -28px rgba(0, 0, 0, 0.95),
-    9px 9px 0 rgba(214, 255, 63, 0.9);
+    9px 9px 0 color-mix(in srgb, var(--acid) 90%, transparent);
 }
 /* keep the tilt transform alive while the scroll reveal runs */
 .js .project[data-reveal] {
@@ -62,7 +62,7 @@
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(214, 255, 63, 0.13), transparent 66%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--acid) 13%, transparent), transparent 66%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -76,24 +76,24 @@
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(120% 95% at 22% 8%, rgba(214, 255, 63, 0.1), transparent 56%),
-    repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px),
-    #0c0e0a;
+    radial-gradient(120% 95% at 22% 8%, color-mix(in srgb, var(--acid) 10%, transparent), transparent 56%),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px),
+    var(--ink);
 }
 .project__art::before {
   content: "";
   position: absolute;
   inset: 9px;
   z-index: 3;
-  border: 1px dashed rgba(242, 237, 223, 0.13);
+  border: 1px dashed color-mix(in srgb, var(--paper) 13%, transparent);
   border-radius: 9px;
   pointer-events: none;
 }
-.project__art--true { background: radial-gradient(90% 90% at 50% 105%, rgba(214, 255, 63, 0.17), transparent 60%), repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px), #0c0e0a; }
-.project__art--bill { background: radial-gradient(90% 90% at 88% 6%, rgba(214, 255, 63, 0.13), transparent 58%), repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px), #0c0e0a; }
-.project__art--gym { background: radial-gradient(90% 90% at 10% 12%, rgba(214, 255, 63, 0.12), transparent 58%), repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px), #0c0e0a; }
-.project__art--azure { background: radial-gradient(90% 95% at 50% 0%, rgba(214, 255, 63, 0.15), transparent 62%), repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px), #0c0e0a; }
-.project__art--shorts { background: radial-gradient(90% 90% at 82% 88%, rgba(214, 255, 63, 0.13), transparent 58%), repeating-linear-gradient(45deg, rgba(242, 237, 223, 0.028) 0 2px, transparent 2px 11px), #0c0e0a; }
+.project__art--true { background: radial-gradient(90% 90% at 50% 105%, color-mix(in srgb, var(--acid) 17%, transparent), transparent 60%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px), var(--ink); }
+.project__art--bill { background: radial-gradient(90% 90% at 88% 6%, color-mix(in srgb, var(--acid) 13%, transparent), transparent 58%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px), var(--ink); }
+.project__art--gym { background: radial-gradient(90% 90% at 10% 12%, color-mix(in srgb, var(--acid) 12%, transparent), transparent 58%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px), var(--ink); }
+.project__art--azure { background: radial-gradient(90% 95% at 50% 0%, color-mix(in srgb, var(--acid) 15%, transparent), transparent 62%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px), var(--ink); }
+.project__art--shorts { background: radial-gradient(90% 90% at 82% 88%, color-mix(in srgb, var(--acid) 13%, transparent), transparent 58%), repeating-linear-gradient(45deg, color-mix(in srgb, var(--paper) 3%, transparent) 0 2px, transparent 2px 11px), var(--ink); }
 
 .mock {
   position: absolute;
@@ -148,7 +148,7 @@
 .project__desc {
   font-size: 0.98rem;
   line-height: 1.55;
-  color: rgba(242, 237, 223, 0.79);
+  color: color-mix(in srgb, var(--paper) 79%, transparent);
   max-width: 46ch;
 }
 .project__actions {
@@ -160,7 +160,7 @@
 }
 .project__actions .btn { white-space: normal; }
 .project:hover .project__actions .btn--acid {
-  box-shadow: 4px 4px 0 rgba(242, 237, 223, 0.9);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--paper) 90%, transparent);
   transform: translate(-2px, -2px);
 }
 
@@ -188,7 +188,7 @@
   border: 2px solid var(--paper);
   border-radius: 15px;
   overflow: hidden;
-  background: #0a0b09;
+  background: var(--ink);
   transform: rotate(2deg);
   box-shadow: 6px 6px 0 var(--acid);
   transition: transform 0.5s var(--ease-snap);
@@ -198,7 +198,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #13170c 0%, #1f260f 55%, #2c3513 100%);
+  background: linear-gradient(180deg, var(--ink-2) 0%, color-mix(in srgb, var(--acid) 12%, var(--ink-2)) 55%, color-mix(in srgb, var(--acid) 22%, var(--ink-2)) 100%);
 }
 .t60-sun {
   position: absolute;
@@ -209,7 +209,7 @@
   border-radius: 50%;
   background: var(--acid);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 26px rgba(214, 255, 63, 0.65);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--acid) 65%, transparent);
   animation: sun-bob 4.5s ease-in-out infinite alternate;
 }
 .t60-hill {
@@ -263,7 +263,7 @@
   bottom: 13%;
   z-index: 3;
   padding: 0.32em 0.4em;
-  background: rgba(11, 12, 10, 0.82);
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
   color: var(--paper);
   border-radius: 4px;
   font-size: clamp(0.46rem, 1.05vw, 0.63rem);
@@ -278,7 +278,7 @@
   bottom: 0;
   z-index: 3;
   height: 4px;
-  background: rgba(242, 237, 223, 0.25);
+  background: color-mix(in srgb, var(--paper) 25%, transparent);
 }
 .mock-phone__bar i {
   display: block;
@@ -296,8 +296,8 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--acid);
-  border: 1px solid rgba(214, 255, 63, 0.45);
-  background: rgba(11, 12, 10, 0.6);
+  border: 1px solid color-mix(in srgb, var(--acid) 45%, transparent);
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
   padding: 0.22rem 0.45rem;
   border-radius: 6px;
 }
@@ -319,7 +319,7 @@
   font-size: clamp(0.52rem, 1.25vw, 0.7rem);
   line-height: 1.5;
   transform: translateY(-50%) rotate(-2.5deg);
-  box-shadow: 7px 7px 0 rgba(11, 12, 10, 0.9);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--ink) 90%, transparent);
   transition: transform 0.5s var(--ease-snap);
 }
 .project:hover .mock-receipt { transform: translateY(-53%) rotate(1deg); }
@@ -373,7 +373,7 @@
   right: 0;
   top: -12%;
   height: 16%;
-  background: linear-gradient(180deg, transparent, rgba(214, 255, 63, 0.85), transparent);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--acid) 85%, transparent), transparent);
   animation: qr-scan 2.6s ease-in-out infinite alternate;
 }
 .mock-receipt__pay-txt { font-size: 0.76em; font-weight: 700; letter-spacing: 0.08em; line-height: 1.5; }
@@ -384,7 +384,7 @@
   padding: 0.28rem 0.55rem;
   border: 2px solid var(--acid);
   border-radius: 6px;
-  background: rgba(11, 12, 10, 0.85);
+  background: color-mix(in srgb, var(--ink) 85%, transparent);
   color: var(--acid);
   font-size: clamp(0.5rem, 1.1vw, 0.66rem);
   font-weight: 700;
@@ -407,7 +407,7 @@
   font-weight: 600;
   color: var(--paper);
   white-space: nowrap;
-  box-shadow: 4px 4px 0 rgba(214, 255, 63, 0.8);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--acid) 80%, transparent);
   animation: chat-bob 3.4s ease-in-out infinite alternate;
 }
 .mock-chat i {
@@ -425,12 +425,12 @@
 .mock-browser {
   position: relative;
   width: min(76%, 310px);
-  background: #0f110c;
+  background: var(--ink-2);
   border: 1.5px solid var(--line-strong);
   border-radius: 12px;
   overflow: hidden;
   transform: rotate(1.2deg);
-  box-shadow: 7px 7px 0 rgba(214, 255, 63, 0.82);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--acid) 82%, transparent);
   transition: transform 0.5s var(--ease-snap);
 }
 .project:hover .mock-browser { transform: rotate(-0.8deg) translateY(-5px); }
@@ -439,7 +439,7 @@
   align-items: center;
   gap: 4px;
   padding: 0.4rem 0.55rem;
-  background: #181b13;
+  background: var(--ink-3);
   border-bottom: 1px solid var(--line);
 }
 .mock-browser__bar i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
@@ -447,7 +447,7 @@
 .mock-browser__bar span {
   margin-left: 0.35rem;
   padding: 0.1rem 0.5rem;
-  background: rgba(11, 12, 10, 0.6);
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
   border-radius: 99px;
   font-size: 0.48rem;
   letter-spacing: 0.08em;
@@ -504,14 +504,14 @@
   flex-direction: column;
   gap: 3px;
   padding: 0.34rem 0.34rem 0.4rem;
-  background: rgba(242, 237, 223, 0.03);
+  background: color-mix(in srgb, var(--paper) 3%, transparent);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
 .mock-plan b { font-size: 0.4rem; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
-.mock-plan i { display: block; height: 3px; border-radius: 2px; background: rgba(242, 237, 223, 0.24); }
+.mock-plan i { display: block; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--paper) 24%, transparent); }
 .mock-plan i:first-of-type { width: 58%; height: 7px; background: var(--paper); }
-.mock-plan--hot { border-color: rgba(214, 255, 63, 0.55); background: var(--acid-soft); }
+.mock-plan--hot { border-color: color-mix(in srgb, var(--acid) 55%, transparent); background: var(--acid-soft); }
 .mock-plan--hot b { color: var(--acid); }
 .mock-plan--hot i:first-of-type { background: var(--acid); }
 .mock-gym__wa {
@@ -540,11 +540,11 @@
   gap: 0.25rem 0.7rem;
   width: min(86%, 340px);
   padding: 0.8rem 0.9rem 0.65rem;
-  background: #11140d;
+  background: var(--ink-2);
   border: 1.5px solid var(--line-strong);
   border-radius: 14px;
   transform: rotate(-1deg);
-  box-shadow: 7px 7px 0 rgba(214, 255, 63, 0.82);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--acid) 82%, transparent);
   transition: transform 0.5s var(--ease-snap);
 }
 .project:hover .mock-player { transform: rotate(0.6deg) translateY(-5px); }
@@ -556,14 +556,14 @@
   width: clamp(38px, 5.4vw, 54px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--acid), #93ad2c, var(--acid) 45%, #5d6f1c 72%, var(--acid));
+  background: conic-gradient(from 0deg, var(--acid), color-mix(in srgb, var(--acid) 55%, var(--ink)), var(--acid) 45%, color-mix(in srgb, var(--acid) 30%, var(--ink)) 72%, var(--acid));
   animation: spin-slow 5s linear infinite;
 }
 .mock-player__disc i {
   width: 36%;
   height: 36%;
   border-radius: 50%;
-  background: #11140d;
+  background: var(--ink-2);
   box-shadow: 0 0 0 2px var(--acid) inset;
 }
 .mock-player__meta { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
@@ -596,12 +596,12 @@
   margin-top: 0.35rem;
   border-radius: 2px;
   overflow: hidden;
-  background: rgba(242, 237, 223, 0.16);
+  background: color-mix(in srgb, var(--paper) 16%, transparent);
 }
 .mock-player__bar i { display: block; height: 100%; width: 100%; background: var(--paper); transform-origin: left; animation: bar-fill 24s linear infinite; }
 .mock-player__time { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -0.15rem; font-size: 0.46rem; letter-spacing: 0.08em; color: var(--muted); }
 .mock-mods { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-.mock-mods .pill { font-size: 0.54rem; padding: 0.22rem 0.5rem; background: rgba(11, 12, 10, 0.6); }
+.mock-mods .pill { font-size: 0.54rem; padding: 0.22rem 0.5rem; background: color-mix(in srgb, var(--ink) 60%, transparent); }
 
 /* =========================================================
    MOCK 5 — 2D animated shorts (storyboard strip)
@@ -617,7 +617,7 @@
   flex: 1 1 0;
   aspect-ratio: 4 / 3.4;
   overflow: hidden;
-  background: #0f110c;
+  background: var(--ink-2);
   border: 1.5px solid var(--line-strong);
   border-radius: 8px;
   animation: frame-live 6s steps(1) infinite;
@@ -626,7 +626,7 @@
 .mock-frame--b { animation-delay: 2s; }
 .mock-frame--c { transform: rotate(2deg); animation-delay: 4s; }
 .mf-sun { position: absolute; top: 14%; right: 16%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--acid); }
-.mf-cloud { position: absolute; top: 18%; left: 14%; width: 36%; height: 15%; border-radius: 99px; background: rgba(242, 237, 223, 0.45); animation: chat-bob 3s ease-in-out infinite alternate; }
+.mf-cloud { position: absolute; top: 18%; left: 14%; width: 36%; height: 15%; border-radius: 99px; background: color-mix(in srgb, var(--paper) 45%, transparent); animation: chat-bob 3s ease-in-out infinite alternate; }
 .mf-ground { position: absolute; left: -10%; right: -10%; bottom: -14%; z-index: 1; height: 34%; border-radius: 50%; background: var(--ink-3); }
 .mf-person {
   position: absolute;
@@ -690,7 +690,7 @@
   min-width: 24px;
   border-radius: 2px;
   overflow: hidden;
-  background: rgba(242, 237, 223, 0.16);
+  background: color-mix(in srgb, var(--paper) 16%, transparent);
 }
 .mock-timeline > i::after {
   content: "";
@@ -746,7 +746,7 @@
   to { transform: scaleY(1); opacity: 1; }
 }
 @keyframes frame-live {
-  0%, 33% { border-color: var(--acid); box-shadow: 0 0 0 2px rgba(214, 255, 63, 0.22); }
+  0%, 33% { border-color: var(--acid); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acid) 22%, transparent); }
   34%, 100% { border-color: var(--line-strong); box-shadow: none; }
 }
 @keyframes walk-x {
@@ -757,27 +757,6 @@
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (min-width: 861px) {
-  /* fifth card: wide feature strip, art on the left */
-  .project:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1.08fr 1fr;
-    align-items: stretch;
-  }
-  .project:last-child .project__art {
-    aspect-ratio: auto;
-    min-height: 330px;
-    border-right: 1px solid var(--line);
-    border-bottom: 0;
-  }
-  .project:last-child .project__body {
-    justify-content: center;
-    padding: clamp(1.5rem, 3.2vw, 2.6rem);
-  }
-  .project:last-child .project__desc { font-size: 1.05rem; }
-}
-
 @media (max-width: 860px) {
   .work__head { grid-template-columns: minmax(0, 1fr); }
   .projects { grid-template-columns: minmax(0, 1fr); perspective: none; }
