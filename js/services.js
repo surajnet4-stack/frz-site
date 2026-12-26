@@ -4,6 +4,11 @@
 (function () {
   "use strict";
 
+  var I = window.FrzI18n;
+  function tr(key, vars, fallback) {
+    return I ? I.t(key, vars, fallback) : (fallback !== undefined ? fallback : key);
+  }
+
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
@@ -32,20 +37,25 @@
     var email = btn.getAttribute("data-copy-email") || "";
     var label = btn.querySelector("[data-copy-label]");
     var status = document.querySelector("[data-copy-status]");
-    var oldLabel = label ? label.textContent : "";
+
+    function setLabel(key, fallback) {
+      if (!label) return;
+      label.removeAttribute("data-i18n");
+      label.textContent = tr(key, null, fallback);
+    }
 
     copyText(email).then(function () {
       btn.classList.add("is-copied");
-      if (label) label.textContent = "Copied!";
-      if (status) status.textContent = email + " copied to clipboard.";
+      setLabel("contact.copied", "Copied!");
+      if (status) status.textContent = tr("contact.copiedMsg", { email: email }, email + " copied to clipboard.");
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(function () {
         btn.classList.remove("is-copied");
-        if (label) label.textContent = oldLabel || "Copy email";
+        setLabel("contact.copy", "Copy email");
         if (status) status.textContent = "";
       }, 2400);
     }).catch(function () {
-      if (status) status.textContent = "Could not copy. Please select the email and copy it by hand.";
+      if (status) status.textContent = tr("contact.copyFail", null, "Could not copy. Please select the email and copy it by hand.");
     });
   });
 })();

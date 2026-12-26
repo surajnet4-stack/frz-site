@@ -1,7 +1,9 @@
 /* =========================================================
-   FRZ / 4vill — design tokens, fonts and shared primitives
-   Concept: "night workshop" — one kid, one laptop, one lamp.
-   Ink-dark room, warm paper text, ONE acid-lamp accent.
+   FRZ / 4vill — design tokens, themes and shared primitives
+   Concept: "night workshop" — one desk, one laptop, one lamp.
+   Default theme: Night. Other looks: Light, CRT, Ocean, Sunset.
+   Every colour in the site comes from these variables, so a
+   theme switch repaints the whole page at once.
    ========================================================= */
 
 /* Fonts: Bricolage Grotesque, Space Grotesk and JetBrains Mono are loaded
@@ -9,18 +11,39 @@
    never block the first paint). The stacks below give clean fallbacks. */
 
 :root {
-  /* colour */
+  /* ---- NIGHT (default) ---- */
   --ink: #0b0c0a;
   --ink-2: #12140f;
   --ink-3: #1b1e16;
   --paper: #f2eddf;
   --muted: #a3a596;
   --acid: #d6ff3f;
-  --acid-soft: rgba(214, 255, 63, 0.14);
   --acid-ink: #0b0c0a;
+  --acid-soft: color-mix(in srgb, var(--acid) 14%, transparent);
   --hot: #ff6a3d;
-  --line: rgba(242, 237, 223, 0.14);
-  --line-strong: rgba(242, 237, 223, 0.3);
+  --line: color-mix(in srgb, var(--paper) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--paper) 30%, transparent);
+  --card-from: #15170f;
+  --card-to: #0e100c;
+  --header-bg: rgba(11, 12, 10, 0.84);
+  --toast-bg: #1b1e16;
+
+  /* art tiles keep their own night-shop palette */
+  --a-ink: #0b0c0a;
+  --a-ink-2: #12140f;
+  --a-ink-3: #1b1e16;
+  --a-paper: #f2eddf;
+  --a-muted: #a3a596;
+  --a-acid: #d6ff3f;
+  --a-acid-ink: #0b0c0a;
+  --a-hot: #ff6a3d;
+  --a-line: rgba(242, 237, 223, 0.14);
+  --a-line-strong: rgba(242, 237, 223, 0.3);
+
+  --body-art:
+    radial-gradient(rgba(242, 237, 223, 0.06) 1px, transparent 1.3px);
+  --body-size: 26px 26px;
+  --hero-grid: color-mix(in srgb, var(--paper) 7%, transparent);
 
   /* type */
   --font-display: "Bricolage Grotesque", "Arial Black", Impact, "Helvetica Neue", sans-serif;
@@ -36,10 +59,175 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* header height (agent: hero may adjust) */
+  /* header height (grows on small screens: two rows of controls) */
   --header-h: 64px;
 
   color-scheme: dark;
+}
+
+/* ---------- LIGHT (paper + ink) ---------- */
+[data-theme="light"] {
+  --ink: #f3eee1;
+  --ink-2: #eae3d1;
+  --ink-3: #ddd4bd;
+  --paper: #16170f;
+  --muted: #6a695a;
+  --acid: #2d6a12;
+  --acid-ink: #f7f4e8;
+  --hot: #c9421a;
+  --card-from: #fdfaf0;
+  --card-to: #f1ead7;
+  --header-bg: rgba(243, 238, 225, 0.9);
+  --toast-bg: #16170f;
+  --body-art:
+    radial-gradient(color-mix(in srgb, var(--paper) 9%, transparent) 1px, transparent 1.3px),
+    linear-gradient(180deg, transparent 0 82%, color-mix(in srgb, var(--paper) 4%, transparent) 82% 100%);
+  --body-size: 26px 26px, 100% 120px;
+  --hero-grid: color-mix(in srgb, var(--paper) 10%, transparent);
+  color-scheme: light;
+}
+
+/* ---------- CRT (green terminal) ---------- */
+[data-theme="crt"] {
+  --ink: #020803;
+  --ink-2: #04120a;
+  --ink-3: #082110;
+  --paper: #b6ffc9;
+  --muted: #5fa876;
+  --acid: #3cff6e;
+  --acid-ink: #02150a;
+  --hot: #ff5c5c;
+  --card-from: #04150c;
+  --card-to: #020b06;
+  --header-bg: rgba(2, 8, 3, 0.9);
+  --toast-bg: #082110;
+  --font-display: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  --body-art:
+    repeating-linear-gradient(0deg, rgba(60, 255, 110, 0.055) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 50% 0%, rgba(60, 255, 110, 0.16), transparent 62%);
+  --body-size: 100% 3px, 100% 100%;
+  --hero-grid: rgba(60, 255, 110, 0.18);
+  /* art tiles run in the same terminal green */
+  --a-ink: #020803;
+  --a-ink-2: #04120a;
+  --a-ink-3: #082110;
+  --a-paper: #b6ffc9;
+  --a-muted: #5fa876;
+  --a-acid: #3cff6e;
+  --a-acid-ink: #02150a;
+  --a-hot: #ff5c5c;
+  --a-line: rgba(182, 255, 201, 0.16);
+  --a-line-strong: rgba(182, 255, 201, 0.34);
+  color-scheme: dark;
+}
+[data-theme="crt"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.16) 50%);
+  background-size: 100% 4px;
+  opacity: 0.55;
+}
+[data-theme="crt"] .section-title,
+[data-theme="crt"] .hero__letter,
+[data-theme="crt"] .deal__amount,
+[data-theme="crt"] .stat dd,
+[data-theme="crt"] .coming__title {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--acid) 55%, transparent);
+}
+[data-theme="crt"] .section-title em::after,
+[data-theme="crt"] .hero__tagline::after {
+  content: "▌";
+  margin-left: 0.12em;
+  color: var(--acid);
+  animation: crt-caret 1.05s steps(1) infinite;
+}
+@keyframes crt-caret { 50% { opacity: 0; } }
+
+/* ---------- OCEAN (deep blue + aqua) ---------- */
+[data-theme="ocean"] {
+  --ink: #04131f;
+  --ink-2: #071d2e;
+  --ink-3: #0c2c43;
+  --paper: #e8f3fa;
+  --muted: #8fb1c4;
+  --acid: #35e0ff;
+  --acid-ink: #04131f;
+  --hot: #ff7a59;
+  --card-from: #082234;
+  --card-to: #051826;
+  --header-bg: rgba(4, 19, 31, 0.86);
+  --toast-bg: #0c2c43;
+  --body-art:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--acid) 16%, transparent), transparent 62%),
+    repeating-linear-gradient(105deg, color-mix(in srgb, var(--paper) 4%, transparent) 0 2px, transparent 2px 26px),
+    radial-gradient(rgba(232, 243, 250, 0.07) 1px, transparent 1.3px);
+  --body-size: 100% 100%, 100% 100%, 30px 30px;
+  --hero-grid: color-mix(in srgb, var(--acid) 16%, transparent);
+  --a-ink: #04131f;
+  --a-ink-2: #071d2e;
+  --a-ink-3: #0c2c43;
+  --a-paper: #e8f3fa;
+  --a-muted: #8fb1c4;
+  --a-acid: #35e0ff;
+  --a-acid-ink: #04131f;
+  --a-hot: #ff7a59;
+  --a-line: rgba(232, 243, 250, 0.14);
+  --a-line-strong: rgba(232, 243, 250, 0.3);
+  color-scheme: dark;
+}
+
+/* ---------- SUNSET (plum + orange + pink) ---------- */
+[data-theme="sunset"] {
+  --ink: #170b20;
+  --ink-2: #22102e;
+  --ink-3: #30173d;
+  --paper: #fdeede;
+  --muted: #c2a7b6;
+  --acid: #ff9a3c;
+  --acid-ink: #1a0a10;
+  --hot: #ff4d8d;
+  --card-from: #26122f;
+  --card-to: #1a0c22;
+  --header-bg: rgba(23, 11, 32, 0.86);
+  --toast-bg: #30173d;
+  --body-art:
+    radial-gradient(110% 70% at 85% 8%, color-mix(in srgb, var(--hot) 22%, transparent), transparent 60%),
+    radial-gradient(120% 80% at 10% 100%, color-mix(in srgb, var(--acid) 20%, transparent), transparent 62%),
+    radial-gradient(rgba(253, 238, 222, 0.06) 1px, transparent 1.3px);
+  --body-size: 100% 100%, 100% 100%, 28px 28px;
+  --hero-grid: color-mix(in srgb, var(--acid) 16%, transparent);
+  --a-ink: #170b20;
+  --a-ink-2: #22102e;
+  --a-ink-3: #30173d;
+  --a-paper: #fdeede;
+  --a-muted: #c2a7b6;
+  --a-acid: #ff9a3c;
+  --a-acid-ink: #1a0a10;
+  --a-hot: #ff4d8d;
+  --a-line: rgba(253, 238, 222, 0.14);
+  --a-line-strong: rgba(253, 238, 222, 0.3);
+  color-scheme: dark;
+}
+
+/* ---------- smooth theme change ---------- */
+html.theme-anim,
+html.theme-anim body,
+html.theme-anim body *,
+html.theme-anim body *::before,
+html.theme-anim body *::after {
+  transition:
+    background-color 0.5s ease,
+    background-image 0.5s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.5s ease,
+    text-shadow 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease !important;
 }
 
 /* ---------- reset ---------- */
@@ -58,9 +246,8 @@ html {
 body {
   min-height: 100svh;
   background-color: var(--ink);
-  background-image:
-    radial-gradient(rgba(242, 237, 223, 0.06) 1px, transparent 1.3px);
-  background-size: 26px 26px;
+  background-image: var(--body-art);
+  background-size: var(--body-size);
   color: var(--paper);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -68,6 +255,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  transition: background-color 0.45s ease, color 0.35s ease;
 }
 
 img, svg, canvas, video { display: block; max-width: 100%; }
@@ -82,6 +270,24 @@ ul, ol { list-style: none; padding: 0; }
   outline: 2px solid var(--acid);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* ---------- Arabic / Hindi / Japanese fallbacks ---------- */
+html[lang="ar"] {
+  --font-display: "Bricolage Grotesque", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+html[lang="hi"] {
+  --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+}
+html[lang="ja"] {
+  --font-display: "Bricolage Grotesque", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+html[lang="ru"] {
+  --font-display: "Bricolage Grotesque", "Noto Sans", "Segoe UI", sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans", "Segoe UI", sans-serif;
 }
 
 /* ---------- layout primitives ---------- */
@@ -130,7 +336,7 @@ ul, ol { list-style: none; padding: 0; }
   height: 0.6rem;
   background: var(--acid);
   border-radius: 2px;
-  box-shadow: 0 0 14px rgba(214, 255, 63, 0.7);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--acid) 70%, transparent);
   flex: none;
 }
 
@@ -152,7 +358,7 @@ ul, ol { list-style: none; padding: 0; }
 .lead {
   font-size: clamp(1.02rem, 2.2vw, 1.25rem);
   line-height: 1.55;
-  color: rgba(242, 237, 223, 0.82);
+  color: color-mix(in srgb, var(--paper) 82%, transparent);
   max-width: 58ch;
 }
 
@@ -178,6 +384,7 @@ ul, ol { list-style: none; padding: 0; }
   letter-spacing: 0.005em;
   text-align: center;
   white-space: nowrap;
+  cursor: pointer;
   transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out),
     background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
@@ -191,14 +398,14 @@ ul, ol { list-style: none; padding: 0; }
 }
 .btn--acid:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 5px 5px 0 rgba(242, 237, 223, 0.9);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--paper) 90%, transparent);
 }
 
 .btn--ghost:hover {
   --btn-bd: var(--acid);
   --btn-fg: var(--acid);
   transform: translate(-3px, -3px);
-  box-shadow: 5px 5px 0 rgba(214, 255, 63, 0.28);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--acid) 28%, transparent);
 }
 
 .btn--sm {
@@ -226,7 +433,7 @@ ul, ol { list-style: none; padding: 0; }
 }
 .pill--acid {
   color: var(--acid);
-  border-color: rgba(214, 255, 63, 0.45);
+  border-color: color-mix(in srgb, var(--acid) 45%, transparent);
   background: var(--acid-soft);
 }
 
