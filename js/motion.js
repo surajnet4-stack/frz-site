@@ -3,12 +3,14 @@
    Hero canvas (night dust + lamp sparks), cursor glow, reveal,
    counters, tilt, divider dots, header state, sound toggle,
    and SFX wiring (hover tick / click pop / whoosh / chime).
+   Also re-scans new cards after a filter or language change.
    ========================================================= */
 (function () {
   "use strict";
 
   var doc = document, root = doc.documentElement;
   var S = window.FrzSound;
+  var I = window.FrzI18n;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -22,6 +24,7 @@
       t = setTimeout(fn, ms);
     };
   }
+  function tr(key, fallback) { return I ? I.t(key, null, fallback) : fallback; }
 
   /* ---------- 1. Sound: unlock only after the first gesture ---------- */
   function firstGesture() { if (S) S.unlock(); }
@@ -34,21 +37,28 @@
     $$("[data-sound-toggle]").forEach(function (btn) {
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.setAttribute("aria-label", on ? "Sound is on. Turn sound off." : "Sound is off. Turn sound on.");
+      btn.setAttribute("aria-label", on ? tr("sound.onAria", "Sound is on. Turn sound off.") : tr("sound.offAria", "Sound is off. Turn sound on."));
       var lab = $(".sound-toggle__label", btn);
-      if (lab) lab.textContent = on ? "Sound on" : "Sound off";
+      if (lab) {
+        if (I) {
+          lab.setAttribute("data-i18n", on ? "sound.on" : "sound.off");
+          lab.textContent = tr(on ? "sound.on" : "sound.off", on ? "Sound on" : "Sound off");
+        } else {
+          lab.textContent = on ? "Sound on" : "Sound off";
+        }
+      }
     });
   }
   if (S) S.onChange(syncSoundUI);
   syncSoundUI();
+  doc.addEventListener("frz:lang", syncSoundUI);
 
-  $$("[data-sound-toggle]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (!S) return;
-      S.unlock();
-      S.toggle();
-      syncSoundUI();
-    });
+  doc.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-sound-toggle]") : null;
+    if (!btn || !S) return;
+    S.unlock();
+    S.toggle();
+    syncSoundUI();
   });
 
   /* SFX delegation: [data-sfx] wins, else buttons / links get a pop */
@@ -60,29 +70,33 @@
     S.play(el.getAttribute("data-sfx") || "pop");
   });
 
-  /* Hover tick: one per interactive element, mouse only, never before unlock */
-  function bindHover(el) {
-    el.addEventListener("pointerenter", function (e) {
+  /* Hover tick: delegated, one per newly entered element, mouse only.
+     sound.js already throttles bursts and never repeats the same sound. */
+  var lastHover = null;
+  if (fine && !reduce) {
+    doc.addEventListener("pointerover", function (e) {
       if (e.pointerType !== "mouse" || !S || !S.enabled || !S.isReady()) return;
+      var el = e.target && e.target.closest ? e.target.closest("a, button, [data-tilt]") : null;
+      if (!el || el === lastHover) return;
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      lastHover = el;
       S.play("tick");
     });
-  }
-  if (fine && !reduce) {
-    $$("a, button, [data-tilt]").forEach(function (el) {
-      if ((el.tagName === "A" || el.tagName === "BUTTON") && el.closest("[data-tilt]")) return; /* card plays the tick */
-      bindHover(el);
+    doc.addEventListener("pointerout", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("a, button, [data-tilt]") : null;
+      if (el && el === lastHover) lastHover = null;
     });
   }
 
   /* ---------- 2. Header state + divider dots ---------- */
   var header = $("#site-header");
-  var dividers = $$("[data-divider]");
   var ticking = false;
 
   function onScrollFrame() {
     ticking = false;
     if (header) header.classList.toggle("is-scrolled", (window.scrollY || 0) > 20);
     var vh = window.innerHeight || root.clientHeight;
+    var dividers = $$("[data-divider]");
     for (var i = 0; i < dividers.length; i++) {
       var r = dividers[i].getBoundingClientRect();
       var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
@@ -99,11 +113,9 @@
   onScrollFrame();
 
   /* ---------- 3. Scroll reveal ---------- */
-  var revealEls = $$("[data-reveal]");
-  if (!("IntersectionObserver" in window) || reduce) {
-    revealEls.forEach(function (el) { el.classList.add("is-in"); });
-  } else {
-    var revealIO = new IntersectionObserver(function (entries) {
+  var revealIO = null;
+  if ("IntersectionObserver" in window && !reduce) {
+    revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-in");
@@ -111,8 +123,17 @@
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
-    revealEls.forEach(function (el) { revealIO.observe(el); });
   }
+  function scanReveal(scope) {
+    $$("[data-reveal]", scope).forEach(function (el) {
+      if (el.classList.contains("is-in")) return;
+      if (!revealIO) { el.classList.add("is-in"); return; }
+      if (el._revealSeen) return;
+      el._revealSeen = true;
+      revealIO.observe(el);
+    });
+  }
+  scanReveal(doc);
 
   /* ---------- 4. Animated counters ---------- */
   function animateCount(el) {
@@ -155,9 +176,13 @@
     }
   }
 
-  /* ---------- 5. Hover tilt on project / deal cards (desktop only) ---------- */
-  if (fine && !reduce) {
-    $$("[data-tilt]").forEach(function (el) {
+  /* ---------- 5. Hover tilt on cards (desktop only) ---------- */
+  var tiltBound = typeof WeakSet === "function" ? new WeakSet() : null;
+  function bindTilt(scope) {
+    if (!fine || reduce) return;
+    $$("[data-tilt]", scope).forEach(function (el) {
+      if (tiltBound) { if (tiltBound.has(el)) return; tiltBound.add(el); }
+      else if (el._tiltDone) return; else el._tiltDone = true;
       var raf = 0, rx = 0, ry = 0, mx = 50, my = 50;
       function apply() {
         raf = 0;
@@ -187,6 +212,14 @@
         queue();
       });
     });
+  }
+  bindTilt(doc);
+
+  /* re-scan freshly rendered cards (after a filter or language change) */
+  function scan(scope) {
+    scanReveal(scope || doc);
+    bindTilt(scope || doc);
+    requestScroll();
   }
 
   /* ---------- 6. Cursor glow (desktop, fine pointer only) ---------- */
@@ -224,6 +257,7 @@
   }
 
   /* ---------- 7. Hero canvas: lamp dust + drifting sparks ---------- */
+  var canvasApi = null;
   function initHeroCanvas() {
     var canvas = $("#hero-canvas");
     if (!canvas) return;
@@ -233,6 +267,22 @@
     var w = 0, h = 0, dpr = 1, pts = [], visible = true, raf = 0, seededW = 0;
     var mouseX = 0.5, mouseY = 0.5, parX = 0, parY = 0;
     var ACID = "214,255,63", PAPER = "242,237,223";
+
+    function readRGB(varName, fallback) {
+      var probe = doc.createElement("span");
+      probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;color:var(" + varName + ")";
+      doc.body.appendChild(probe);
+      var c = "";
+      try { c = window.getComputedStyle(probe).color || ""; } catch (e) {}
+      doc.body.removeChild(probe);
+      var m = c.match(/(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+      return m ? m[1] + "," + m[2] + "," + m[3] : fallback;
+    }
+    function readPalette() {
+      ACID = readRGB("--acid", "214,255,63");
+      PAPER = readRGB("--paper", "242,237,223");
+    }
+    readPalette();
 
     function seed() {
       var count = reduce ? 22 : Math.round(clamp(w / 20, 22, 72));
@@ -255,9 +305,6 @@
     function resize() {
       var r = hero.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.max(1, r.width);
-      h = Math.max(1, Math.max(r.height, window.innerHeight || 1) * 1);
-      /* canvas is absolutely placed inside the hero, so use the hero box */
       w = Math.max(1, canvas.clientWidth || r.width);
       h = Math.max(1, canvas.clientHeight || r.height);
       canvas.width = Math.round(w * dpr);
@@ -325,6 +372,13 @@
     resize();
     window.addEventListener("resize", debounce(function () { resize(); if (reduce) draw(false); }, 160));
 
+    canvasApi = {
+      repaint: function () {
+        readPalette();
+        if (reduce || !raf) draw(false);
+      }
+    };
+
     if (reduce) {
       draw(false);
       return;
@@ -348,8 +402,16 @@
   }
   initHeroCanvas();
 
+  var themeTimer = 0;
+  doc.addEventListener("frz:theme", function () {
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(function () { if (canvasApi) canvasApi.repaint(); }, 420);
+  });
+
   /* ---------- 8. Footer year ---------- */
   $$("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  window.FrzMotion = { scan: scan, bindTilt: bindTilt };
 })();
