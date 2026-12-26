@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 64" width="176" height="64" role="img" aria-label="">
+  <style>
+    .b { transform-origin: center bottom; animation: eq 0.9s ease-in-out infinite alternate; }
+    .b2 { animation-duration: 1.15s; animation-delay: -0.3s; }
+    .b3 { animation-duration: 0.75s; animation-delay: -0.55s; }
+    .b4 { animation-duration: 1.3s; animation-delay: -0.2s; }
+    @keyframes eq { from { transform: scaleY(0.28); } to { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g fill="#d6ff3f">
+    <rect class="b" x="4" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b2" x="18" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b3" x="32" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b4" x="46" y="6" width="9" height="52" rx="3"/>
+    <rect class="b" x="60" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b3" x="74" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b2" x="88" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b4" x="102" y="6" width="9" height="52" rx="3"/>
+  </g>
+  <g fill="#f2eddf" opacity=".85">
+    <rect class="b b2" x="122" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b4" x="136" y="6" width="9" height="52" rx="3"/>
+    <rect class="b b3" x="150" y="6" width="9" height="52" rx="3"/>
+  </g>
+</svg>

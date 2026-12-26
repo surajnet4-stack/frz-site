@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="">
+  <style>
+    .cone { animation: cone 2.6s ease-in-out infinite alternate; transform-origin: 84px 62px; }
+    .bulb { animation: bulb 2.6s steps(1) infinite; }
+    .s1 { animation: tw 1.8s ease-in-out infinite; }
+    .s2 { animation: tw 2.3s ease-in-out -0.7s infinite; }
+    .s3 { animation: tw 2.9s ease-in-out -1.3s infinite; }
+    @keyframes cone { 0% { opacity: .45; } 45% { opacity: .85; } 55% { opacity: .55; } 100% { opacity: .78; } }
+    @keyframes bulb { 0%, 40%, 46%, 100% { fill: #d6ff3f; } 42%, 44% { fill: #8ea82a; } }
+    @keyframes tw { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <!-- light cone -->
+  <polygon class="cone" points="84,60 46,104 108,104" fill="#d6ff3f" opacity=".6"/>
+  <!-- desk line -->
+  <path d="M6 100 H102" stroke="#f2eddf" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <!-- base + arm + shade -->
+  <rect x="26" y="95" width="34" height="6" rx="3" fill="#f2eddf"/>
+  <path d="M46 95 L30 58 L72 38" fill="none" stroke="#f2eddf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="70,28 96,34 88,56 64,46" fill="#f2eddf"/>
+  <polygon points="70,28 96,34 88,56 64,46" fill="none" stroke="#0b0c0a" stroke-width="1.5" opacity=".25"/>
+  <circle class="bulb" cx="82" cy="54" r="6" fill="#d6ff3f"/>
+  <!-- dust sparks -->
+  <g stroke="#d6ff3f" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path class="s1" d="M22 32 v8 M18 36 h8"/>
+    <path class="s2" d="M14 68 v6 M11 71 h6"/>
+    <path class="s3" d="M100 78 v6 M97 81 h6"/>
+  </g>
+</svg>
