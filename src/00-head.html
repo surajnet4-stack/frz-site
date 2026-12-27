@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frz (4vill) — Business apps, automations, websites and tools</title>
+  <meta name="description" content="Frz (4vill) builds business apps, automations, websites and tools. One-page gym or shop site from Rs 499. Email: suraj.net4@gmail.com">
+  <meta name="author" content="Frz">
+  <meta name="theme-color" content="#0b0c0a">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Frz (4vill) — the night workshop">
+  <meta property="og:description" content="Business apps, automations, websites and tools. One-page gym or shop sites from Rs 499.">
+  <meta property="og:url" content="https://surajnet4-stack.github.io/frz-site/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=JetBrains+Mono:wght@500..700&family=Space+Grotesk:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=JetBrains+Mono:wght@500..700&family=Space+Grotesk:wght@400..700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script>
+    /* set theme + language before first paint, so the page never flashes */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("frz-theme");
+        if (t && /^(night|light|crt|ocean|sunset)$/.test(t)) d.setAttribute("data-theme", t);
+        var l = localStorage.getItem("frz-lang");
+        if (l && /^(en|hi|es|fr|de|pt|ru|ja|ar)$/.test(l)) {
+          d.setAttribute("lang", l);
+          if (l === "ar") d.setAttribute("dir", "rtl");
+        }
+      } catch (e) {}
+      d.classList.add("is-loading");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to my work</a>

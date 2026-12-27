@@ -43,22 +43,19 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#work" data-i18n="skip">Skip to my work</a>
-
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to my work</a>
 <header class="site-header" id="site-header">
   <div class="site-header__inner wrap">
-    <a class="brand" href="#top" data-i18n-aria="brand.aria" aria-label="Frz, 4vill. Back to top.">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="Frz, 4vill. Back to top.">
       <span class="brand__mark" aria-hidden="true">F</span>
       <span class="brand__text">FRZ</span>
       <span class="brand__handle mono">4vill</span>
     </a>
 
     <nav class="site-nav" data-i18n-aria="nav.main" aria-label="Main">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#work" data-i18n="nav.work">Work</a>
-      <a href="#next" data-i18n="nav.next">Next</a>
-      <a href="#prices" data-i18n="nav.prices">Prices</a>
-      <a href="#contact" data-i18n="nav.contact">Say hi</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="deals.html" data-i18n="nav.deals">Deals</a>
     </nav>
 
     <div class="site-tools">
@@ -97,9 +94,7 @@
     </div>
   </div>
 </header>
-
 <main id="main">
-
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__grid" aria-hidden="true"></div>
@@ -138,11 +133,11 @@
         I build <span class="hl">business apps</span>, websites, automations and <span class="hl-underline">tools</span>.
       </p>
       <div class="hero__actions">
-        <a class="btn btn--acid" href="#work">
+        <a class="btn btn--acid" href="work.html">
           <span data-i18n="hero.cta1">See my work</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#contact">
+        <a class="btn btn--ghost" href="deals.html">
           <span data-i18n="hero.cta2">Work with me</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -207,255 +202,6 @@
     </div>
   </div>
 </section>
-
-<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
-
-<!-- ============ PROJECTS ============ -->
-<section class="section work" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <header class="work__head">
-      <div data-reveal>
-        <span class="kicker" data-i18n="work.kicker">02 — The work</span>
-        <h2 class="section-title" id="work-title" data-i18n-html="work.title_html">Built at night.<br><em>Out in the wild.</em></h2>
-      </div>
-      <p class="lead work__intro" data-reveal style="--d:1" data-i18n="work.intro">Real things I made alone. Pick a tab, or tap any card to open its story.</p>
-    </header>
-
-    <!-- Filter tabs (filled by js/projects.js from the project statuses) -->
-    <div class="filters" role="group" data-filters data-i18n-aria="filter.label" aria-label="Filter projects by status" data-reveal></div>
-
-    <!-- Project cards (built by js/projects.js from js/data.js) -->
-    <div class="projects" data-projects></div>
-
-    <p class="filters__empty" data-filter-empty hidden data-i18n="filter.empty">Nothing here yet.</p>
-  </div>
-</section>
-
-<!-- Project detail view -->
-<dialog class="pdlg" id="project-dialog" aria-labelledby="pdlg-title">
-  <div class="pdlg__inner">
-    <button class="pdlg__close" type="button" data-dlg-close data-i18n-aria="dlg.close" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
-    <div class="pdlg__art" data-dlg-art aria-hidden="true"></div>
-    <div class="pdlg__body">
-      <div class="pdlg__top">
-        <span class="status-badge" data-dlg-status></span>
-        <span class="pdlg__tag mono" data-dlg-tag></span>
-      </div>
-      <h3 class="pdlg__title" id="pdlg-title" data-dlg-name></h3>
-      <p class="pdlg__desc" data-dlg-desc></p>
-      <div class="pdlg__rows">
-        <div class="pdlg__row" data-dlg-learn-row>
-          <span class="pdlg__label mono" data-i18n="dlg.learned">What I learned</span>
-          <p data-dlg-learn></p>
-        </div>
-        <div class="pdlg__row" data-dlg-next-row>
-          <span class="pdlg__label mono" data-i18n="dlg.next">What is next</span>
-          <p data-dlg-next></p>
-        </div>
-      </div>
-      <p class="pdlg__note" data-dlg-note hidden></p>
-      <div class="pdlg__actions" data-dlg-links></div>
-    </div>
-  </div>
-</dialog>
-
-<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
-
-<!-- ============ NEXT UP (future projects) ============ -->
-<section class="section nextup" id="next" aria-labelledby="next-title">
-  <div class="wrap">
-    <header class="nextup__head">
-      <div data-reveal>
-        <span class="kicker" data-i18n="next.kicker">03 — Next up</span>
-        <h2 class="section-title" id="next-title" data-i18n-html="next.title_html">On the bench.<br><em>Next up.</em></h2>
-      </div>
-      <div class="nextup__side" data-reveal style="--d:1">
-        <p class="lead nextup__intro" data-i18n="next.intro">Fresh ideas and new builds. They land here as they start.</p>
-        <img class="gif gif--next" src="assets/gifs/pixels.svg" alt="" aria-hidden="true" width="176" height="72" loading="lazy" decoding="async">
-      </div>
-    </header>
-
-    <!-- Future projects (built by js/projects.js from FRZ_DATA.future in js/data.js) -->
-    <ol class="future" data-future></ol>
-  </div>
-</section>
-
-<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
-
-<!-- ============ SERVICES + PRICES ============ -->
-<section class="section deals" id="prices" aria-labelledby="prices-title">
-  <div class="wrap">
-    <header class="deals__head">
-      <div data-reveal>
-        <span class="kicker" data-i18n="deals.kicker">04 — The deals</span>
-        <h2 class="section-title" id="prices-title" data-i18n-html="deals.title_html">Plain prices.<br><em>No monthly fee.</em></h2>
-      </div>
-      <div class="deals__side" data-reveal style="--d:1">
-        <p class="lead deals__intro" data-i18n="deals.intro">Pick a service and tap "Get this". Your email app opens with the subject filled in. You can change the message before you send it.</p>
-        <img class="gif gif--deals" src="assets/gifs/terminal.svg" alt="" aria-hidden="true" width="164" height="84" loading="lazy" decoding="async">
-      </div>
-    </header>
-
-    <ol class="deals__list">
-
-      <!-- Deal 1: one-page website -->
-      <li class="deal deal--featured" data-tilt data-reveal style="--d:0">
-        <div class="deal__main">
-          <div class="deal__top">
-            <span class="deal__num mono">01</span>
-            <span class="pill pill--acid" data-i18n="deal1.pill">First month free</span>
-          </div>
-          <h3 class="deal__name" data-i18n="deal1.name">One-page gym or shop website</h3>
-          <p class="deal__desc" data-i18n="deal1.desc">A single page for your gym or shop. Fast on a phone, easy to read, easy to find your WhatsApp or UPI.</p>
-          <ul class="deal__terms">
-            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t1">First month free.</span></li>
-            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t2">Then Rs 100 per change: text, timings, prices, photos, offers.</span></li>
-            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t3">No monthly fee.</span></li>
-            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t4">Own domain option: the domain fee is paid by you, yearly.</span></li>
-          </ul>
-        </div>
-        <div class="deal__side">
-          <div class="deal__price">
-            <span class="deal__amount">Rs 499</span>
-            <span class="deal__per" data-i18n="deal1.per">one-page site</span>
-          </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=One-page%20gym%20or%20shop%20website%20-%20Rs%20499&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20one-page%20gym%20or%20shop%20website.%0D%0A%0D%0AMy%20shop%20or%20gym%3A%20%0D%0AWhat%20I%20need%20on%20it%3A%20" data-sfx="pop">
-            <span data-i18n="deal.cta">Get this</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </li>
-
-      <!-- Deal 2: business app -->
-      <li class="deal" data-tilt data-reveal style="--d:1">
-        <div class="deal__main">
-          <div class="deal__top">
-            <span class="deal__num mono">02</span>
-            <span class="pill" data-i18n="deal2.pill">Business app</span>
-          </div>
-          <h3 class="deal__name" data-i18n="deal2.name">Business app</h3>
-          <p class="deal__desc" data-i18n="deal2.desc">A simple app for your shop or work: bills, stock, customers or daily records. It works offline on a phone.</p>
-        </div>
-        <div class="deal__side">
-          <div class="deal__price">
-            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
-            <span class="deal__per" data-i18n="deal2.per">tell me what you need</span>
-          </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Business%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20business%20app.%0D%0A%0D%0AMy%20work%3A%20%0D%0AWhat%20the%20app%20should%20do%3A%20" data-sfx="pop">
-            <span data-i18n="deal.cta">Get this</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </li>
-
-      <!-- Deal 3: automation -->
-      <li class="deal" data-tilt data-reveal style="--d:0">
-        <div class="deal__main">
-          <div class="deal__top">
-            <span class="deal__num mono">03</span>
-            <span class="pill" data-i18n="deal3.pill">Automation</span>
-          </div>
-          <h3 class="deal__name" data-i18n="deal3.name">Automation</h3>
-          <p class="deal__desc" data-i18n="deal3.desc">I connect the steps that repeat every day: orders, alerts, reports and updates. It runs by itself.</p>
-        </div>
-        <div class="deal__side">
-          <div class="deal__price">
-            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
-            <span class="deal__per" data-i18n="deal3.per">tell me what you need</span>
-          </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Automation%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20an%20automation.%0D%0A%0D%0AThe%20steps%20I%20repeat%3A%20%0D%0AWhat%20I%20want%20to%20happen%3A%20" data-sfx="pop">
-            <span data-i18n="deal.cta">Get this</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </li>
-
-      <!-- Deal 4: custom website, tool or app -->
-      <li class="deal" data-tilt data-reveal style="--d:1">
-        <div class="deal__main">
-          <div class="deal__top">
-            <span class="deal__num mono">04</span>
-            <span class="pill" data-i18n="deal4.pill">Custom build</span>
-          </div>
-          <h3 class="deal__name" data-i18n="deal4.name">Custom website, tool or app</h3>
-          <p class="deal__desc" data-i18n="deal4.desc">Tell me what you need and what it should do. I will reply with a price and a plan.</p>
-        </div>
-        <div class="deal__side">
-          <div class="deal__price">
-            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
-            <span class="deal__per" data-i18n="deal4.per">tell me what you need</span>
-          </div>
-          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Custom%20website%2C%20tool%20or%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20need%20something%20custom.%0D%0A%0D%0AWhat%20I%20need%3A%20" data-sfx="pop">
-            <span data-i18n="deal.cta">Get this</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </li>
-
-    </ol>
-
-    <!-- How it works -->
-    <div class="how" data-reveal>
-      <span class="how__label mono" data-i18n="how.label">HOW IT WORKS</span>
-      <ol class="how__steps">
-        <li class="how__step">
-          <span class="how__n mono" aria-hidden="true">1</span>
-          <div><b data-i18n="how.1b">You email me.</b><span data-i18n="how.1s">Use a "Get this" button above.</span></div>
-        </li>
-        <li class="how__step">
-          <span class="how__n mono" aria-hidden="true">2</span>
-          <div><b data-i18n="how.2b">I send a first look.</b><span data-i18n="how.2s">You see the work before you pay.</span></div>
-        </li>
-        <li class="how__step">
-          <span class="how__n mono" aria-hidden="true">3</span>
-          <div><b data-i18n="how.3b">You pay only when you like it.</b><span data-i18n="how.3s">That is the whole deal.</span></div>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
-
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact" aria-labelledby="contact-title">
-  <img class="gif gif--contact" src="assets/gifs/bars.svg" alt="" aria-hidden="true" width="176" height="64" loading="lazy" decoding="async">
-  <div class="wrap contact__inner">
-    <span class="kicker" data-reveal data-i18n="contact.kicker">05 — Say hi</span>
-    <h2 class="section-title contact__title" id="contact-title" data-reveal style="--d:1" data-i18n-html="contact.title_html">Got a shop, a gym,<br>or an idea?<br><em>Message me.</em></h2>
-
-    <a class="contact__mail" href="mailto:suraj.net4@gmail.com" data-reveal="zoom" style="--d:2" data-sfx="pop">
-      <span class="contact__mail-label mono" data-i18n="contact.mailLabel">Business email</span>
-      <span class="contact__mail-addr">suraj.net4@gmail.com</span>
-      <span class="contact__mail-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </span>
-    </a>
-
-    <div class="contact__actions" data-reveal style="--d:3">
-      <a class="btn btn--acid btn--big" href="mailto:suraj.net4@gmail.com?subject=Hello%20Frz&amp;body=Hi%20Frz%2C%0D%0A" data-sfx="pop">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
-        <span data-i18n="contact.emailBtn">Message me</span>
-      </a>
-      <button class="btn btn--ghost btn--big copy-btn" type="button" data-copy-email="suraj.net4@gmail.com" data-sfx="chime">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-        <span data-copy-label data-i18n="contact.copy">Copy email</span>
-      </button>
-      <a class="btn btn--ghost btn--big discord-btn" data-discord href="#" target="_blank" rel="noopener noreferrer" data-sfx="pop">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="8.6" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-        <span data-i18n="contact.discord">Add me on Discord</span>
-      </a>
-    </div>
-
-    <p class="contact__note" data-reveal style="--d:4" data-i18n="contact.note">
-      No form. No bot. Your message comes straight to me.
-    </p>
-    <p class="contact__status mono" role="status" aria-live="polite" data-copy-status></p>
-  </div>
-</section>
-
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -468,7 +214,7 @@
       <a href="mailto:suraj.net4@gmail.com" data-i18n="footer.email">Email</a>
       <a href="https://github.com/surajnet4-stack" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="footer-discord" data-discord href="#" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+      <a href="index.html" data-i18n="footer.top">Back to top ↑</a>
     </nav>
   </div>
 </footer>
@@ -485,6 +231,7 @@
 <script src="js/projects.js" defer></script>
 <script src="js/motion.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/secrets.js" defer></script>
 <script src="js/services.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="work__head">
+      <div data-reveal>
+        <span class="kicker" data-i18n="work.kicker">02 — The work</span>
+        <h2 class="section-title" id="work-title" data-i18n-html="work.title_html">Built at night.<br><em>Out in the wild.</em></h2>
+      </div>
+      <p class="lead work__intro" data-reveal style="--d:1" data-i18n="work.intro">Real things I made alone. Pick a tab, or tap any card to open its story.</p>
+    </header>
+
+    <!-- Search (filters the cards by name, tag or text) -->
+    <input type="text" class="work-search" data-search placeholder="Search projects…" data-i18n-aria="work.searchAria" spellcheck="false">
+    <!-- Filter tabs (filled by js/projects.js from the project statuses) -->
+    <div class="filters" role="group" data-filters data-i18n-aria="filter.label" aria-label="Filter projects by status" data-reveal></div>
+
+    <!-- Project cards (built by js/projects.js from js/data.js) -->
+    <div class="projects" data-projects></div>
+
+    <p class="filters__empty" data-filter-empty hidden data-i18n="filter.empty">Nothing here yet.</p>
+  </div>
+</section>
+
+<!-- Project detail view -->
+<dialog class="pdlg" id="project-dialog" aria-labelledby="pdlg-title">
+  <div class="pdlg__inner">
+    <button class="pdlg__close" type="button" data-dlg-close data-i18n-aria="dlg.close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="pdlg__art" data-dlg-art aria-hidden="true"></div>
+    <div class="pdlg__body">
+      <div class="pdlg__top">
+        <span class="status-badge" data-dlg-status></span>
+        <span class="pdlg__tag mono" data-dlg-tag></span>
+      </div>
+      <h3 class="pdlg__title" id="pdlg-title" data-dlg-name></h3>
+      <p class="pdlg__desc" data-dlg-desc></p>
+      <div class="pdlg__rows">
+        <div class="pdlg__row" data-dlg-learn-row>
+          <span class="pdlg__label mono" data-i18n="dlg.learned">What I learned</span>
+          <p data-dlg-learn></p>
+        </div>
+        <div class="pdlg__row" data-dlg-next-row>
+          <span class="pdlg__label mono" data-i18n="dlg.next">What is next</span>
+          <p data-dlg-next></p>
+        </div>
+      </div>
+      <p class="pdlg__note" data-dlg-note hidden></p>
+      <div class="pdlg__actions" data-dlg-links></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
+
+<!-- ============ NEXT UP (future projects) ============ -->
+<section class="section nextup" id="next" aria-labelledby="next-title">
+  <div class="wrap">
+    <header class="nextup__head">
+      <div data-reveal>
+        <span class="kicker" data-i18n="next.kicker">03 — Next up</span>
+        <h2 class="section-title" id="next-title" data-i18n-html="next.title_html">On the bench.<br><em>Next up.</em></h2>
+      </div>
+      <div class="nextup__side" data-reveal style="--d:1">
+        <p class="lead nextup__intro" data-i18n="next.intro">Fresh ideas and new builds. They land here as they start.</p>
+        <img class="gif gif--next" src="assets/gifs/pixels.svg" alt="" aria-hidden="true" width="176" height="72" loading="lazy" decoding="async">
+      </div>
+    </header>
+
+    <!-- Future projects (built by js/projects.js from FRZ_DATA.future in js/data.js) -->
+    <ol class="future" data-future></ol>
+  </div>
+</section>

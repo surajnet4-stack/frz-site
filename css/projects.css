@@ -782,3 +782,18 @@
   .mock-phone { max-width: 46%; }
   .mock-receipt { right: 6%; width: 64%; }
 }
+
+/* ---------- project search ---------- */
+.work-search {
+  width: min(320px, 100%);
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card-from);
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.work-search:focus {
+  border-color: var(--acid);
+}

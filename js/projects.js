@@ -245,12 +245,21 @@
     }).join("");
   }
 
+  function searchText() {
+    var s = document.querySelector("[data-search]");
+    return (s && s.value ? s.value : "").trim().toLowerCase();
+  }
   function applyFilter() {
     if (!host) return;
     var cards = host.querySelectorAll(".project");
+    var q = searchText();
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
       var ok = filter === "all" || cards[i].getAttribute("data-status") === filter;
+      if (ok && q) {
+        var txt = (cards[i].textContent || "").toLowerCase();
+        ok = txt.indexOf(q) > -1;
+      }
       cards[i].hidden = !ok;
       if (ok) {
         shown++;
@@ -367,6 +376,11 @@
     futureEl = document.querySelector("[data-future]");
     dlg = document.getElementById("project-dialog");
     if (!host) return;
+    var searchEl = document.querySelector("[data-search]");
+    if (searchEl) {
+      searchEl.setAttribute("placeholder", t("work.searchPh"));
+      searchEl.addEventListener("input", function () { applyFilter(); });
+    }
     renderAll(false);
 
     document.addEventListener("click", function (e) {

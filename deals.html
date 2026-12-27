@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frz (4vill) — Business apps, automations, websites and tools</title>
+  <meta name="description" content="Frz (4vill) builds business apps, automations, websites and tools. One-page gym or shop site from Rs 499. Email: suraj.net4@gmail.com">
+  <meta name="author" content="Frz">
+  <meta name="theme-color" content="#0b0c0a">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Frz (4vill) — the night workshop">
+  <meta property="og:description" content="Business apps, automations, websites and tools. One-page gym or shop sites from Rs 499.">
+  <meta property="og:url" content="https://surajnet4-stack.github.io/frz-site/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=JetBrains+Mono:wght@500..700&family=Space+Grotesk:wght@400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700..800&family=JetBrains+Mono:wght@500..700&family=Space+Grotesk:wght@400..700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/art.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script>
+    /* set theme + language before first paint, so the page never flashes */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("frz-theme");
+        if (t && /^(night|light|crt|ocean|sunset)$/.test(t)) d.setAttribute("data-theme", t);
+        var l = localStorage.getItem("frz-lang");
+        if (l && /^(en|hi|es|fr|de|pt|ru|ja|ar)$/.test(l)) {
+          d.setAttribute("lang", l);
+          if (l === "ar") d.setAttribute("dir", "rtl");
+        }
+      } catch (e) {}
+      d.classList.add("is-loading");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to my work</a>
+<header class="site-header" id="site-header">
+  <div class="site-header__inner wrap">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="Frz, 4vill. Back to top.">
+      <span class="brand__mark" aria-hidden="true">F</span>
+      <span class="brand__text">FRZ</span>
+      <span class="brand__handle mono">4vill</span>
+    </a>
+
+    <nav class="site-nav" data-i18n-aria="nav.main" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="deals.html" data-i18n="nav.deals">Deals</a>
+    </nav>
+
+    <div class="site-tools">
+      <div class="theme-switch" role="group" data-i18n-aria="theme.group" aria-label="Theme" data-theme-switch>
+        <button type="button" class="theme-dot" data-theme-btn="night" aria-pressed="true" data-i18n-title="theme.night" data-i18n-aria="theme.night" title="Night" aria-label="Night"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="light" aria-pressed="false" data-i18n-title="theme.light" data-i18n-aria="theme.light" title="Light" aria-label="Light"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="crt" aria-pressed="false" data-i18n-title="theme.crt" data-i18n-aria="theme.crt" title="CRT" aria-label="CRT"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="ocean" aria-pressed="false" data-i18n-title="theme.ocean" data-i18n-aria="theme.ocean" title="Ocean" aria-label="Ocean"><i aria-hidden="true"></i></button>
+        <button type="button" class="theme-dot" data-theme-btn="sunset" aria-pressed="false" data-i18n-title="theme.sunset" data-i18n-aria="theme.sunset" title="Sunset" aria-label="Sunset"><i aria-hidden="true"></i></button>
+      </div>
+
+      <label class="lang-wrap">
+        <svg class="lang-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        <select class="lang-select" data-lang-select data-i18n-aria="lang.label" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
+
+      <a class="tool-btn discord-btn" data-discord href="#" data-i18n-title="discord" data-i18n-aria="discord" title="Discord" aria-label="Discord" target="_blank" rel="noopener noreferrer" data-sfx="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="8.6" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span class="tool-btn__label" data-i18n="discord">Discord</span>
+      </a>
+
+      <button class="sound-toggle is-on" type="button" data-sound-toggle aria-pressed="true" data-i18n-aria="sound.onAria" aria-label="Sound is on. Turn sound off.">
+        <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-toggle__label" data-i18n="sound.on">Sound on</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
+
+<!-- ============ SERVICES + PRICES ============ -->
+<section class="section deals" id="prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <header class="deals__head">
+      <div data-reveal>
+        <span class="kicker" data-i18n="deals.kicker">04 — The deals</span>
+        <h2 class="section-title" id="prices-title" data-i18n-html="deals.title_html">Plain prices.<br><em>No monthly fee.</em></h2>
+      </div>
+      <div class="deals__side" data-reveal style="--d:1">
+        <p class="lead deals__intro" data-i18n="deals.intro">Pick a service and tap "Get this". Your email app opens with the subject filled in. You can change the message before you send it.</p>
+        <img class="gif gif--deals" src="assets/gifs/terminal.svg" alt="" aria-hidden="true" width="164" height="84" loading="lazy" decoding="async">
+      </div>
+    </header>
+
+    <ol class="deals__list">
+
+      <!-- Deal 1: one-page website -->
+      <li class="deal deal--featured" data-tilt data-reveal style="--d:0">
+        <div class="deal__main">
+          <div class="deal__top">
+            <span class="deal__num mono">01</span>
+            <span class="pill pill--acid" data-i18n="deal1.pill">First month free</span>
+          </div>
+          <h3 class="deal__name" data-i18n="deal1.name">One-page gym or shop website</h3>
+          <p class="deal__desc" data-i18n="deal1.desc">A single page for your gym or shop. Fast on a phone, easy to read, easy to find your WhatsApp or UPI.</p>
+          <ul class="deal__terms">
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t1">First month free.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t2">Then Rs 100 per change: text, timings, prices, photos, offers.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t3">No monthly fee.</span></li>
+            <li><span class="tick" aria-hidden="true"></span><span data-i18n="deal1.t4">Own domain option: the domain fee is paid by you, yearly.</span></li>
+          </ul>
+        </div>
+        <div class="deal__side">
+          <div class="deal__price">
+            <span class="deal__amount">Rs 499</span>
+            <span class="deal__per" data-i18n="deal1.per">one-page site</span>
+          </div>
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=One-page%20gym%20or%20shop%20website%20-%20Rs%20499&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20one-page%20gym%20or%20shop%20website.%0D%0A%0D%0AMy%20shop%20or%20gym%3A%20%0D%0AWhat%20I%20need%20on%20it%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <!-- Deal 2: business app -->
+      <li class="deal" data-tilt data-reveal style="--d:1">
+        <div class="deal__main">
+          <div class="deal__top">
+            <span class="deal__num mono">02</span>
+            <span class="pill" data-i18n="deal2.pill">Business app</span>
+          </div>
+          <h3 class="deal__name" data-i18n="deal2.name">Business app</h3>
+          <p class="deal__desc" data-i18n="deal2.desc">A simple app for your shop or work: bills, stock, customers or daily records. It works offline on a phone.</p>
+        </div>
+        <div class="deal__side">
+          <div class="deal__price">
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal2.per">tell me what you need</span>
+          </div>
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Business%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20a%20business%20app.%0D%0A%0D%0AMy%20work%3A%20%0D%0AWhat%20the%20app%20should%20do%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <!-- Deal 3: automation -->
+      <li class="deal" data-tilt data-reveal style="--d:0">
+        <div class="deal__main">
+          <div class="deal__top">
+            <span class="deal__num mono">03</span>
+            <span class="pill" data-i18n="deal3.pill">Automation</span>
+          </div>
+          <h3 class="deal__name" data-i18n="deal3.name">Automation</h3>
+          <p class="deal__desc" data-i18n="deal3.desc">I connect the steps that repeat every day: orders, alerts, reports and updates. It runs by itself.</p>
+        </div>
+        <div class="deal__side">
+          <div class="deal__price">
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal3.per">tell me what you need</span>
+          </div>
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Automation%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20want%20an%20automation.%0D%0A%0D%0AThe%20steps%20I%20repeat%3A%20%0D%0AWhat%20I%20want%20to%20happen%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </li>
+
+      <!-- Deal 4: custom website, tool or app -->
+      <li class="deal" data-tilt data-reveal style="--d:1">
+        <div class="deal__main">
+          <div class="deal__top">
+            <span class="deal__num mono">04</span>
+            <span class="pill" data-i18n="deal4.pill">Custom build</span>
+          </div>
+          <h3 class="deal__name" data-i18n="deal4.name">Custom website, tool or app</h3>
+          <p class="deal__desc" data-i18n="deal4.desc">Tell me what you need and what it should do. I will reply with a price and a plan.</p>
+        </div>
+        <div class="deal__side">
+          <div class="deal__price">
+            <span class="deal__amount deal__amount--ask" data-i18n="ask">Price on ask</span>
+            <span class="deal__per" data-i18n="deal4.per">tell me what you need</span>
+          </div>
+          <a class="btn btn--acid deal__cta" href="mailto:suraj.net4@gmail.com?subject=Custom%20website%2C%20tool%20or%20app%20-%20price%20on%20ask&amp;body=Hi%20Frz%2C%0D%0AI%20need%20something%20custom.%0D%0A%0D%0AWhat%20I%20need%3A%20" data-sfx="pop">
+            <span data-i18n="deal.cta">Get this</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </li>
+
+    </ol>
+
+    <!-- How it works -->
+    <div class="how" data-reveal>
+      <span class="how__label mono" data-i18n="how.label">HOW IT WORKS</span>
+      <ol class="how__steps">
+        <li class="how__step">
+          <span class="how__n mono" aria-hidden="true">1</span>
+          <div><b data-i18n="how.1b">You email me.</b><span data-i18n="how.1s">Use a "Get this" button above.</span></div>
+        </li>
+        <li class="how__step">
+          <span class="how__n mono" aria-hidden="true">2</span>
+          <div><b data-i18n="how.2b">I send a first look.</b><span data-i18n="how.2s">You see the work before you pay.</span></div>
+        </li>
+        <li class="how__step">
+          <span class="how__n mono" aria-hidden="true">3</span>
+          <div><b data-i18n="how.3b">You pay only when you like it.</b><span data-i18n="how.3s">That is the whole deal.</span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true" data-divider><span class="divider__rail"><span class="divider__dot"></span></span></div>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <img class="gif gif--contact" src="assets/gifs/bars.svg" alt="" aria-hidden="true" width="176" height="64" loading="lazy" decoding="async">
+  <div class="wrap contact__inner">
+    <span class="kicker" data-reveal data-i18n="contact.kicker">05 — Say hi</span>
+    <h2 class="section-title contact__title" id="contact-title" data-reveal style="--d:1" data-i18n-html="contact.title_html">Got a shop, a gym,<br>or an idea?<br><em>Message me.</em></h2>
+
+    <a class="contact__mail" href="mailto:suraj.net4@gmail.com" data-reveal="zoom" style="--d:2" data-sfx="pop">
+      <span class="contact__mail-label mono" data-i18n="contact.mailLabel">Business email</span>
+      <span class="contact__mail-addr">suraj.net4@gmail.com</span>
+      <span class="contact__mail-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </a>
+
+    <div class="contact__actions" data-reveal style="--d:3">
+      <a class="btn btn--acid btn--big" href="mailto:suraj.net4@gmail.com?subject=Hello%20Frz&amp;body=Hi%20Frz%2C%0D%0A" data-sfx="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+        <span data-i18n="contact.emailBtn">Message me</span>
+      </a>
+      <button class="btn btn--ghost btn--big copy-btn" type="button" data-copy-email="suraj.net4@gmail.com" data-sfx="chime">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span data-copy-label data-i18n="contact.copy">Copy email</span>
+      </button>
+      <a class="btn btn--ghost btn--big discord-btn" data-discord href="#" target="_blank" rel="noopener noreferrer" data-sfx="pop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><circle cx="8.6" cy="11.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="contact.discord">Add me on Discord</span>
+      </a>
+    </div>
+
+    <p class="contact__note" data-reveal style="--d:4" data-i18n="contact.note">
+      No form. No bot. Your message comes straight to me.
+    </p>
+    <p class="contact__status mono" role="status" aria-live="polite" data-copy-status></p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <span class="site-footer__watermark" aria-hidden="true">FRZ</span>
+  <div class="wrap site-footer__row">
+    <p class="site-footer__made"><span data-i18n="footer.made">Made by</span> <b>Frz</b> <span class="site-footer__handle mono">4vill</span></p>
+    <p class="site-footer__meta mono">© <span data-year>2026</span> Frz · <span data-i18n="footer.rights">All rights reserved</span></p>
+    <nav class="site-footer__links" data-i18n-aria="footer.nav" aria-label="Footer">
+      <a href="mailto:suraj.net4@gmail.com" data-i18n="footer.email">Email</a>
+      <a href="https://github.com/surajnet4-stack" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="footer-discord" data-discord href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="index.html" data-i18n="footer.top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- toast (Discord "coming soon", small notes) -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast__text" data-toast-text></span>
+  <button class="toast__close" type="button" data-toast-close data-i18n-aria="toast.close" aria-label="Dismiss">×</button>
+</div>
+
+<script src="js/sound.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/projects.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/secrets.js" defer></script>
+<script src="js/services.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 
 Live site: https://surajnet4-stack.github.io/frz-site/
 
-The one-page site of **Frz** (handle **4vill**), built and shipped from India.
+The site of **Frz** (handle **4vill**), built and shipped from India.
+It has three pages: home (index.html), work (work.html) and deals (deals.html).
 He sells **business apps, automations, websites and tools**. One-page gym or shop
 website: Rs 499, first month free, then Rs 100 per change, no monthly fee.
 
@@ -10,7 +11,11 @@ website: Rs 499, first month free, then Rs 100 per change, no monthly fee.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page (built from parts; safe to edit, but the data below is easier). |
+| `index.html` | Home page (hero, marquee, about). Built from parts; safe to edit, but the data below is easier. |
+| `work.html` | Work page: project cards, filters, the project search and the "Next up" list. Built from parts. |
+| `deals.html` | Deals page: prices, services and contact. Built from parts. |
+| `build.mjs` | Builds the three pages from the `src/` partials. |
+| `src/` | Partial HTML files (head, header, home, work, deals, footer). |
 | `js/data.js` | **Edit this first.** Social links, the project list, project status and the "Next up" list. |
 | `js/i18n.js` | English text + the language engine (9 languages). |
 | `js/lang/*.js` | Hindi, Spanish, French, German, Portuguese, Russian, Japanese, Arabic. Loaded only when picked. |
@@ -21,11 +26,25 @@ website: Rs 499, first month free, then Rs 100 per change, no monthly fee.
 | `js/services.js` | "Copy email" button. |
 | `css/tokens.css` | Colours + the 5 themes: Night (default), Light, CRT, Ocean, Sunset. |
 | `css/site.css`, `css/projects.css`, `css/services.css` | Layout and the hand-drawn project art. |
-| `css/art.css`, `css/features.css` | New art tiles, header tools, filters, status badges, detail dialog, "Next up", toast, accents. |
+| `css/features.css` | Header tools, filters, status badges, detail dialog, "Next up", toast, accents. |
 | `assets/gifs/` | Four tiny self-made animated SVG accents (lamp, pixel skyline, terminal, bars). |
 | `assets/favicon.svg` | Favicon. |
 
-No frameworks, no build step, no heavy libraries. Open `index.html` and it runs.
+No frameworks, no heavy libraries. Run `node build.mjs` to build the pages from the `src/` partials. Then open `index.html` in a browser.
+
+## Pages
+
+`node build.mjs` builds three pages from the `src/` partials:
+
+- `index.html` — home: hero, marquee and about.
+- `work.html` — work: project cards, status filter tabs, the project search box and the "Next up" list.
+- `deals.html` — deals: prices, services and contact.
+
+The nav in the header links Home to `index.html`, Work to `work.html` and Deals to `deals.html`.
+
+The work page has a search box. It filters the cards by name, tag or text.
+
+Secret features (Easter eggs): type the Konami code (up, up, down, down, left, right, left, right) or click the brand mark 5 times. The notes are translated by the `secret.konami` and `secret.brand` keys.
 
 ## 1. Discord link — one place
 
